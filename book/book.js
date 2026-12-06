@@ -3,11 +3,18 @@
    ============================================================ */
 (function (root) {
   'use strict';
-  var V = root.Voice, A = root.Assist;
+  var V = root.Voice, A = root.Assist, P = root.Player, UI = root.UI || {};
+  function say(key, text) { if (P) P.play(key, text); else if (V && text) V.speak(text); }
+  function sayList(items) {
+    if (P) { P.playList(items); return; }
+    if (V) V.speak(items.map(function (i) { return i.text || ''; }).join(' '));
+  }
+  function stopAll() { if (P) P.stop(); else if (V) V.stop(); }
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
   var PAGES = [], spreads = [], si = 0, turning = false;
+  var single = !!(root.matchMedia && root.matchMedia('(max-width:700px)').matches);
 
   var KEY = 'tsg-book-settings';
   var DEFAULTS = { size: 100, theme: 'paper', family: 'naskh', rate: 1, voice: '' };
@@ -42,10 +49,14 @@
     var data = JSON.parse($('#book-data').textContent);
     PAGES = data.pages;
     spreads = [];
-    var i = 0;
+    document.documentElement.setAttribute('data-mode', single ? 'single' : 'spread');
+    if (single) {
+      PAGES.forEach(function (p, i) { spreads.push({ right: i, left: null }); });
+      return;
+    }
     // صفحة الغلاف وحدها على اليمين
     spreads.push({ right: 0, left: null });
-    i = 1;
+    var i = 1;
     while (i < PAGES.length) {
       spreads.push({ right: i, left: i + 1 < PAGES.length ? i + 1 : null });
       i += 2;
@@ -80,7 +91,8 @@
   function pageEl(p) {
     if (p == null) return '';
     var pg = PAGES[p];
-    return '<h2 class="bk-h" tabindex="-1">' + pg.t + '</h2><div class="bk-body">' + pg.h + '</div>';
+    return '<h2 class="bk-h" tabindex="-1">' + pg.t + '</h2><div class="bk-body"' +
+      (pg.c ? ' data-clip="' + pg.c + '"' : '') + '>' + pg.h + '</div>';
   }
 
   function render(announce) {
@@ -120,10 +132,10 @@
 
   function readSpread() {
     var sp = spreads[si];
-    var txt = PAGES[sp.right].t + '. ' + textOf($('#pR .bk-body'));
-    if (sp.left != null) txt += ' ' + PAGES[sp.left].t + '. ' + textOf($('#pL .bk-body'));
-    V.speak(txt);
-    A.announce('قراءة الصفحة.');
+    var items = [{ key: PAGES[sp.right].c || '', text: PAGES[sp.right].t + '. ' + textOf($('#pR .bk-body')) }];
+    if (sp.left != null) items.push({ key: PAGES[sp.left].c || '', text: PAGES[sp.left].t + '. ' + textOf($('#pL .bk-body')) });
+    sayList(items);
+    A.announce('قراءة الصفحة ' + (sp.right + 1) + ' من ' + PAGES.length + '.');
   }
 
   /* ---------- التقليب ---------- */
@@ -152,6 +164,27 @@
     }, 620);
   }
 
+  /* ---------- مقاس المسرح ---------- */
+  function fitStage() {
+    var st = document.getElementById('bk-stage');
+    if (!st) return;
+    var bar = document.querySelector('.bk-controls');
+    var main = document.getElementById('main');
+    var barH = bar ? bar.getBoundingClientRect().height : 120;
+    var top = main ? Math.max(0, main.getBoundingClientRect().top) : 0;
+    var avail = window.innerHeight - barH - top - 34;
+    if (avail < 200) avail = 200;
+    if (single) {
+      st.style.width = '100%';
+      st.style.height = avail + 'px';
+    } else {
+      var host = st.parentElement ? st.parentElement.clientWidth : window.innerWidth;
+      var w = Math.min(host, avail * 16 / 9);
+      st.style.width = Math.round(w) + 'px';
+      st.style.height = Math.round(w * 9 / 16) + 'px';
+    }
+  }
+
   function next() { turn(1); }
   function prev() { turn(-1); }
 
@@ -176,7 +209,7 @@
     if (nb) nb.addEventListener('click', next);
     if (pb) pb.addEventListener('click', prev);
     var rb = $('#bk-read'); if (rb) rb.addEventListener('click', readSpread);
-    var sb = $('#bk-stop'); if (sb) sb.addEventListener('click', function () { V.stop(); A.announce('تم الإيقاف.'); });
+    var sb = $('#bk-stop'); if (sb) sb.addEventListener('click', function () { stopAll(); A.announce('تم الإيقاف.'); });
     var toc = $('#bk-toc');
     if (toc) {
       toc.addEventListener('change', function () {
@@ -191,7 +224,7 @@
       if (!b) return;
       e.preventDefault();
       var host = b.closest('.bk-body') || b.parentElement;
-      V.speak(textOf(host));
+      say(host.getAttribute('data-clip') || '', textOf(host));
     });
   }
 
@@ -227,15 +260,15 @@
   function initAssistant() {
     var cmds = {
       start: readSpread,
-      stop: function () { V.stop(); A.announce('تم الإيقاف.'); },
-      pause: function () { V.pause(); A.announce('إيقاف مؤقت.'); },
-      resume: function () { if (V.state() === 'paused') V.resume(); else next(); },
+      stop: function () { stopAll(); A.announce('تم الإيقاف.'); },
+      pause: function () { if (P) P.pause(); else if (V) V.pause(); A.announce('إيقاف مؤقت.'); },
+      resume: function () { if (P && P.state() === 'paused') P.resume(); else if (V && V.state() === 'paused') V.resume(); else readSpread(); },
       next: next,
       prev: prev,
-      repeat: function () { V.replay(); A.announce('إعادة القراءة.'); },
+      repeat: function () { if (P) P.replay(); else if (V) V.replay(); A.announce('إعادة القراءة.'); },
       help: function () {
-        var t = 'الأوامر: ابدأ أو شغل لقراءة الصفحة، التالي والسابق أو كمّل لتقليب الصفحات، أعد للتكرار، وقف للإيقاف، مساعدة للأوامر، الفهرس لقائمة الدروس، الأول والآخر للغلاف والنهاية، افتح الدرس ورقمه. وبالكيبورد: السهم الشمال للتالي، والسهم اليمين للسابق، والمسافة للقراءة، وحرف ه للمساعدة.';
-        A.announce(t); V.speak(t);
+        var t = UI['ui-help-book'] || 'الأوامر: ابدأ لقراءة الصفحة. التالي والسابق للتقليب. مساعدة للأوامر.';
+        A.announce(t); say('ui-help-book', t);
       },
       menu: function () { var t = $('#bk-toc'); if (t) { t.setAttribute('tabindex', '-1'); t.focus(); A.announce('فهرس الكتاب.'); } },
       first: function () { turn(0, 0); },
@@ -255,16 +288,26 @@
       faster: function () { S.rate = Math.min(2, +(S.rate + 0.1).toFixed(1)); apply(); save(); A.announce('السرعة ' + S.rate.toFixed(1)); },
       slower: function () { S.rate = Math.max(0.5, +(S.rate - 0.1).toFixed(1)); apply(); save(); A.announce('السرعة ' + S.rate.toFixed(1)); },
       mic: function () { A.listen(); },
-      micOff: function () { A.stopListen(); }
+      micOff: function () { A.stopListen(); },
+      settings: function () {
+        var b = $('#t-set'); if (b) b.click();
+        var h = $('#set-h'); if (h) { h.setAttribute('tabindex', '-1'); h.focus(); }
+        A.announce('إعدادات القراءة.');
+      },
+      activity: function () { A.announce('الأنشطة موجودة في نسخة الموقع.'); },
+      quieter: function () { A.announce('الصوت بيتظبط من أزرار الصوت في الجهاز.'); }
     };
     A.init({
       commands: cmds,
-      greeting: 'أهلاً بك في الكتاب الناطق. أنا مساعدك. قل: ابدأ لقراءة الصفحة، أو التالي لتقليب الصفحة، أو مساعدة لسماع الأوامر.'
+      greetingKey: 'ui-greet-book',
+      greeting: UI['ui-greet-book'] || 'أهلاً بك في الكتاب الناطق. أنا مساعدك. قل: ابدأ لقراءة الصفحة، أو التالي لتقليب الصفحة، أو مساعدة لسماع الأوامر.'
     });
   }
 
   document.addEventListener('DOMContentLoaded', function () {
-    load(); apply(); build(); render(false); initUI(); fillToc(); initSettings(); initAssistant();
+    load(); apply(); build(); render(false); initUI(); fillToc(); initSettings(); initAssistant(); fitStage();
+    window.addEventListener('resize', fitStage);
+    window.addEventListener('orientationchange', function () { setTimeout(fitStage, 250); });
     var m = location.hash.match(/#(\d+)/);
     if (m) {
       var target = +m[1] - 1;

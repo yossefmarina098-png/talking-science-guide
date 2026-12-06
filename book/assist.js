@@ -3,7 +3,7 @@
    ============================================================ */
 (function (root) {
   'use strict';
-  var V = root.Voice;
+  var V = root.Voice, P = root.Player, UI = root.UI || {};
   var A = { started: false, cmds: {}, opts: {}, heard: '', banner: null };
 
   function announce(msg, urgent) {
@@ -12,7 +12,11 @@
     el.textContent = '';
     setTimeout(function () { el.textContent = msg; }, 60);
   }
-  function say(text) { if (V) V.speak(text); }
+  function say(text) { if (P) P.play('', text); else if (V) V.speak(text); }
+  function sayKey(key, text) {
+    if (P && (key || text)) P.play(key, text);
+    else if (V && text) V.speak(text);
+  }
 
   function status(msg) {
     var s = document.getElementById('voice-status');
@@ -55,7 +59,7 @@
       return;
     }
     announce('لم أفهم: ' + text + '. قل مساعدة لسماع الأوامر.');
-    say('لم أفهم. قل مساعدة.');
+    sayKey('ui-notunderstood', UI['ui-notunderstood'] || 'لم أفهم الأمر. قل مساعدة لسماع كل الأوامر.');
   }
 
   function startListening() {
@@ -64,9 +68,16 @@
       onText: handleText,
       onState: function (st) {
         if (st === 'listening') status('🎤 أستمع إليك. قل أمرك.');
-        else if (st === 'denied') { status('الميكروفون غير مسموح. اسمح به من المتصفح، أو استخدم الكيبورد.'); announce('الميكروفون غير مسموح. كل الأوامر متاحة بالكيبورد.', true); }
+        else if (st === 'denied') {
+          status('الميكروفون غير مسموح. اسمح به من المتصفح، أو استخدم الكيبورد.');
+          announce('الميكروفون غير مسموح. كل الأوامر متاحة بالكيبورد.', true);
+          sayKey('ui-mic-denied', UI['ui-mic-denied'] || 'الميكروفون غير مسموح. استخدم الكيبورد.');
+        }
         else if (st === 'idle') status('المساعد متوقف. اضغط زر الميكروفون لتشغيله.');
-        else if (st === 'unsupported') status('المتصفح لا يدعم التعرف على الكلام. استخدم الكيبورد.');
+        else if (st === 'unsupported') {
+          status('المتصفح لا يدعم التعرف على الكلام. استخدم الكيبورد.');
+          sayKey('ui-no-rec', UI['ui-no-rec'] || 'المتصفح لا يدعم التعرف على الكلام. استخدم الكيبورد.');
+        }
       }
     });
   }
@@ -78,7 +89,7 @@
     var b = document.getElementById('voice-banner');
     if (b) b.hidden = true;
     var g = A.opts.greeting || '';
-    if (g && !A.greeted) { A.greeted = true; say(g); announce(g); }
+    if (g && !A.greeted) { A.greeted = true; sayKey(A.opts.greetingKey, g); announce(g); }
     status('🎤 المساعد شغال.');
     setTimeout(startListening, 900);
     document.documentElement.setAttribute('data-voice', 'on');
@@ -142,15 +153,16 @@
     ['pointerdown', 'touchstart', 'mousedown'].forEach(function (ev) {
       document.addEventListener(ev, function () { if (!A.started) begin(); }, { passive: true });
     });
-    if (V && V.speechSupported) {
+    if (opts.greeting) {
       setTimeout(function () {
-        if (A.started) return;
-        if (V.speak(opts.greeting || '')) {
-          A.greeted = true;
-          announce(opts.greeting || '');
-          status('🎤 المساعد بيتكلم. اضغط أي زر لو مسمعتش.');
-        }
-      }, 500);
+        if (A.started || A.greeted) return;
+        var canClip = P && opts.greetingKey && P.has(opts.greetingKey);
+        if (!canClip && !(V && V.speechSupported)) return;
+        A.greeted = true;
+        sayKey(opts.greetingKey, opts.greeting);
+        announce(opts.greeting || '');
+        status('🎤 المساعد بيتكلم. اضغط أي زر لو مسمعتش.');
+      }, 600);
     }
   };
 
@@ -160,6 +172,7 @@
   A.status = status;
   A.parseNum = parseNum;
   A.handleText = handleText;
+  A.sayKey = sayKey;
   A.listen = startListening;
   A.stopListen = function () { if (V) V.listenStop(); };
   A.listening = function () { return V && V.listening(); };

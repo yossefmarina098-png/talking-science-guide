@@ -156,7 +156,13 @@
 
   /* ---------------- أدوات مساعدة ---------------- */
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
-  function say(text) { if (V) V.speak(text); }
+  var P = root.Player, UI = root.UI || {};
+  function say(text) { if (P) P.play('', text); else if (V) V.speak(text); }
+  function sayClip(key, text) { if (P) P.play(key, text); else if (V) V.speak(text); }
+  function sayList(items) {
+    if (P) { P.playList(items); return; }
+    if (V) V.speak(items.map(function (i) { return i.text || ''; }).join(' '));
+  }
   function fb(node, text, kind) {
     node.textContent = text;
     node.className = 'act-fb' + (kind ? ' ' + kind : '');
@@ -183,6 +189,7 @@
   var current = null;   // النشاط الذي ينتظر إجابة صوتية
 
   function base(act, opts, idx) {
+    var K = 'act-' + opts.lesson + '-' + idx;
     var box = el('div', 'act');
     box.dataset.kind = act.kind;
     box.dataset.idx = idx;
@@ -196,12 +203,12 @@
     fbNode.setAttribute('role', 'status');
     var score = el('p', 'act-score', 'النتيجة: 0 من 0');
     var row = el('div', 'row');
-    var hear = el('button', 'btn', '🔊 اسمع التعليمات');
+    var hear = el('button', 'btn', 'اسمع التعليمات');
     hear.type = 'button';
-    hear.addEventListener('click', function () { say(act.type + '. ' + act.hint); });
+    hear.addEventListener('click', function () { sayClip(K + '-intro', act.type + '. ' + act.hint); });
     row.appendChild(hear);
     box.appendChild(row);
-    return { box: box, fb: fbNode, score: score, row: row };
+    return { box: box, fb: fbNode, score: score, row: row, K: K };
   }
 
   function finishScore(st, opts, act) {
@@ -210,7 +217,7 @@
   }
 
   function renderPair(act, opts, idx) {
-    var b = base(act, opts, idx);
+    var b = base(act, opts, idx), K = b.K;
     var i = 0, right = 0, total = 0;
     var item = el('p', 'act-item');
     var prog = el('p', 'act-prog');
@@ -222,9 +229,9 @@
       btn.addEventListener('click', function () { answer(k); });
       btns.appendChild(btn);
     });
-    var hear = el('button', 'btn', '🔊 اسمع العنصر');
+    var hear = el('button', 'btn', 'اسمع العنصر');
     hear.type = 'button';
-    hear.addEventListener('click', function () { if (act.items[i]) say(act.items[i].say); });
+    hear.addEventListener('click', function () { if (act.items[i]) sayClip(K + '-item-' + i, act.items[i].say); });
     btns.appendChild(hear);
     b.box.appendChild(item); b.box.appendChild(prog); b.box.appendChild(btns);
     b.box.appendChild(b.fb); b.box.appendChild(b.score);
@@ -235,7 +242,7 @@
         prog.textContent = '';
         btns.hidden = true;
         fb(b.fb, 'أحسنت. نتيجتك ' + right + ' من ' + total + '.', right === total ? 'ok' : '');
-        say('انتهى النشاط. نتيجتك ' + right + ' من ' + total);
+        sayClip('ui-act-end', 'انتهى النشاط. نتيجتك ' + right + ' من ' + total);
         current = null;
         finishScore({ right: right, total: total, score: b.score }, opts, act);
         return;
@@ -253,7 +260,10 @@
       var ok = +k === it.a;
       if (ok) right++;
       fb(b.fb, (ok ? 'صحيح. ' : 'ليس صحيحاً. ') + it.why, ok ? 'ok' : 'no');
-      say((ok ? 'صحيح. ' : 'ليس صحيحاً. ') + it.why);
+      sayList([
+        { key: ok ? 'ui-act-right' : 'ui-act-wrong', text: ok ? 'صحيح.' : 'ليس صحيحاً.' },
+        { key: K + '-why-' + i, text: it.why }
+      ]);
       i++;
       finishScore({ right: right, total: total, score: b.score }, opts, act);
       setTimeout(show, 900);
@@ -273,7 +283,7 @@
   }
 
   function renderAnswer(act, opts, idx) {
-    var b = base(act, opts, idx);
+    var b = base(act, opts, idx), K = b.K;
     var id = 'in-' + opts.lesson + '-' + idx;
     var clueI = 0;
     var heard = el('p', 'act-heard');
@@ -299,27 +309,30 @@
       var more = el('button', 'btn', 'دليل آخر');
       more.type = 'button';
       more.addEventListener('click', function () {
-        if (clueI < act.clues.length) { say(act.clues[clueI]); b.fb.textContent = act.clues[clueI]; clueI++; }
+        if (clueI < act.clues.length) { sayClip(K + '-clue-' + clueI, act.clues[clueI]); b.fb.textContent = act.clues[clueI]; clueI++; }
       });
-      var allClues = el('button', 'btn', '🔊 اسمع كل الأدلة');
+      var allClues = el('button', 'btn', 'اسمع كل الأدلة');
       allClues.type = 'button';
-      allClues.addEventListener('click', function () { say(act.clues.join(' ')); clueI = act.clues.length; });
+      allClues.addEventListener('click', function () {
+        sayList(act.clues.map(function (c, j) { return { key: K + '-clue-' + j, text: c }; }));
+        clueI = act.clues.length;
+      });
       clueRow.appendChild(more); clueRow.appendChild(allClues);
       b.box.appendChild(clueRow);
     }
     if (act.sound) {
       var sndRow = el('div', 'row');
-      var play = el('button', 'btn big', '🔊 اسمع الصوت');
+      var play = el('button', 'btn big', 'اسمع الصوت');
       play.type = 'button';
       play.addEventListener('click', function () { playSound(act.sound); });
       sndRow.appendChild(play);
       b.box.appendChild(sndRow);
     }
-    var hearQ = el('button', 'btn', '🔊 اسمع السؤال');
+    var hearQ = el('button', 'btn', 'اسمع السؤال');
     hearQ.type = 'button';
     hearQ.addEventListener('click', function () {
-      if (act.clues) say(act.hint);
-      else say(act.say);
+      if (act.clues) sayClip(K + '-intro', act.hint);
+      else sayClip(K + '-say', act.say);
     });
     b.row.appendChild(hearQ);
 
@@ -327,33 +340,33 @@
     b.box.appendChild(b.score);
 
     function ask() {
-      if (act.clues) { say('اسمع الأدلة. ' + act.clues[0]); b.fb.textContent = act.clues[0]; clueI = 1; }
-      else say(act.say);
+      if (act.clues) { sayClip(K + '-clue-0', act.clues[0]); b.fb.textContent = act.clues[0]; clueI = 1; }
+      else sayClip(K + '-say', act.say);
     }
     function doCheck() {
       var val = input.value.trim();
-      if (!val) { fb(b.fb, 'اكتب إجابتك أو قل «أجب بالصوت» ثم انطق بها.', 'no'); say('لم أسمع إجابة.'); return; }
+      if (!val) { fb(b.fb, 'اكتب إجابتك أو قل «أجب بالصوت» ثم انطق بها.', 'no'); sayClip('ui-act-badinput', 'لم أفهم إجابتك.'); return; }
       var ok = matches(val, act.keys, act.answers);
       if (ok) {
         fb(b.fb, 'إجابة صحيحة. ' + act.model, 'ok');
-        say('إجابة صحيحة. ' + act.model);
+        sayList([{ key: 'ui-act-right', text: 'إجابة صحيحة.' }, { key: K + '-model', text: act.model }]);
         b.score.textContent = 'النتيجة: 1 من 1';
         if (opts.onScore) opts.onScore(1, 1, act);
       } else if (act.type === 'ماذا يحدث لو؟') {
         fb(b.fb, 'إجابة قريبة. الإجابة النموذجية: ' + act.model, '');
-        say('إجابة قريبة. الإجابة النموذجية: ' + act.model);
+        sayClip(K + '-model', act.model);
         b.score.textContent = 'النتيجة: 1 من 1';
         if (opts.onScore) opts.onScore(1, 1, act);
       } else {
         fb(b.fb, 'حاول مرة أخرى. ' + (act.clues ? 'اسمع دليلاً آخر.' : ''), 'no');
-        say('حاول مرة أخرى.');
+        sayClip('ui-wrong', 'حاول مرة أخرى.');
         b.score.textContent = 'النتيجة: 0 من 1';
         if (opts.onScore) opts.onScore(0, 1, act);
       }
     }
     check.addEventListener('click', doCheck);
     input.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); doCheck(); } });
-    reveal.addEventListener('click', function () { say(act.model); b.fb.textContent = act.model; });
+    reveal.addEventListener('click', function () { sayClip(K + '-model', act.model); b.fb.textContent = act.model; });
 
     function focusMe() { try { input.focus(); } catch (e) {} }
     current = { box: b.box, answer: function (txt) { input.value = txt; doCheck(); }, focus: focusMe };
@@ -362,7 +375,7 @@
   }
 
   function renderOrder(act, opts, idx) {
-    var b = base(act, opts, idx);
+    var b = base(act, opts, idx), K = b.K;
     var built = [];
     var list = el('ol', 'act-built');
     var pool = el('div', 'row');
@@ -389,17 +402,17 @@
       if (i === expected) {
         built.push(i);
         fb(b.fb, 'صح. ' + act.steps[i] + ' هي الخطوة ' + (built.length) + '.', 'ok');
-        say('صح. ' + act.steps[i]);
+        sayClip(K + '-step-' + i, act.steps[i]);
         draw();
         if (built.length === act.steps.length) {
           fb(b.fb, 'أحسنت، رتبت كل الخطوات.', 'ok');
-          say('أحسنت. رتبت كل الخطوات بالترتيب الصحيح.');
+          sayClip('ui-act-order-done', 'أحسنت. رتبت كل الخطوات بالترتيب الصحيح.');
           if (opts.onScore) opts.onScore(1, 1, act);
           current = null;
         }
       } else {
         fb(b.fb, 'ليست الخطوة التالية. فكر في البداية أولاً.', 'no');
-        say('ليست الخطوة التالية. فكر في البداية أولاً.');
+        sayClip('ui-act-nextstep', 'ليست الخطوة التالية. فكر في البداية أولاً.');
       }
     }
     var reset = el('button', 'btn', 'من جديد');
@@ -415,10 +428,23 @@
     return b.box;
   }
 
+  function labelButtons(box, act) {
+    var bs = box.querySelectorAll('button');
+    for (var i = 0; i < bs.length; i++) {
+      var btn = bs[i];
+      var t = (btn.getAttribute('aria-label') || btn.textContent || '').replace(/\s+/g, ' ').trim();
+      if (!t) continue;
+      btn.setAttribute('aria-label', t + ' — ' + act.title);
+    }
+    return box;
+  }
+
   function render(act, opts, idx) {
-    if (act.kind === 'pair') return renderPair(act, opts, idx);
-    if (act.kind === 'order') return renderOrder(act, opts, idx);
-    return renderAnswer(act, opts, idx);
+    var box;
+    if (act.kind === 'pair') box = renderPair(act, opts, idx);
+    else if (act.kind === 'order') box = renderOrder(act, opts, idx);
+    else box = renderAnswer(act, opts, idx);
+    return labelButtons(box, act);
   }
 
   var API = {
