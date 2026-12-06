@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light" data-family="base">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>الدرس الرابع: أماكن مختلفة، كائنات حية مختلفة (4-1)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">تجاوز إلى المحتوى الرئيسي</a>
+<div id="voice-banner" hidden></div>
+<header class="site">
+  <p class="brand">الدليل البصري الرقمي الناطق <span>أكتشف الطبيعة بحواسي — العلوم، الصف الرابع الابتدائي</span></p>
+  <nav aria-label="التنقل بين صفحات الموقع"><ul><li><a href="index.html">الرئيسية</a></li><li><a href="lesson1.html">الدرس الأول</a></li><li><a href="lesson2.html">الدرس الثاني</a></li><li><a href="lesson3.html">الدرس الثالث</a></li><li><a href="lesson4.html" aria-current="page">الدرس الرابع</a></li><li><a href="lesson5.html">الدرس الخامس</a></li><li><a href="guide.html">دليل المعلم</a></li></ul></nav>
+</header>
+<div class="toolbar" role="group" aria-label="أدوات الصوت والمساعد">
+  <button type="button" id="t-play">▶ تشغيل</button>
+  <button type="button" id="t-pause">⏸ إيقاف مؤقت</button>
+  <button type="button" id="t-resume">⏯ استكمال</button>
+  <button type="button" id="t-stop">⏹ إيقاف</button>
+  <button type="button" id="t-mic" aria-pressed="false">🎤 المساعد الصوتي</button>
+  <button type="button" id="t-set" aria-expanded="false" aria-controls="settings">⚙ إعدادات الوصول</button>
+</div>
+<section id="settings" aria-labelledby="set-h" hidden>
+  <h2 id="set-h">إعدادات الوصول</h2>
+  <div class="row">
+    <button type="button" id="font-down">أ− تصغير الخط</button>
+    <button type="button" id="font-up">أ+ تكبير الخط</button>
+    <output id="font-val">100%</output>
+  </div>
+  <div class="row">
+    <label for="theme">الألوان</label>
+    <select id="theme">
+      <option value="light">فاتح</option>
+      <option value="dark">داكن</option>
+      <option value="hc">تباين عالٍ</option>
+      <option value="cream">كريمي مريح</option>
+      <option value="blue">أزرق داكن</option>
+    </select>
+  </div>
+  <div class="row">
+    <label for="family">شكل الخط</label>
+    <select id="family">
+      <option value="base">افتراضي واضح</option>
+      <option value="naskh">نسخ</option>
+      <option value="kufi">كوفي</option>
+    </select>
+  </div>
+  <div class="row">
+    <label for="voice">الصوت العربي</label>
+    <select id="voice"></select>
+    <button type="button" id="test-voice">جرّب الصوت</button>
+  </div>
+  <div class="row">
+    <label for="rate">سرعة القراءة</label>
+    <input id="rate" type="range" min="0.5" max="2" step="0.1" value="1">
+    <output id="rate-val">1.0×</output>
+  </div>
+  <div class="row">
+    <label><input type="checkbox" id="autospeak" checked> اقرأ القسم الحالي تلقائياً عند بدء المساعد</label>
+  </div>
+  <div class="row"><button type="button" id="reset-settings">استعادة الإعدادات الافتراضية</button></div>
+  <details>
+    <summary>اختصارات لوحة المفاتيح والأوامر الصوتية</summary>
+    <p>الكيبورد: المسافة تشغيل أو إيقاف، السهم الشمال للقسم التالي، السهم اليمين للقسم السابق، حرف ر للتكرار، حرف س للإيقاف، حرف ه للمساعدة، حرف م للرئيسية.</p>
+    <p>الصوت: ابدأ، شغل، اقرأ، التالي، السابق، كمّل، أعد، وقف، مساعدة، القائمة، افتح الدرس الأول، الامتحان، أسرع، أبطأ. والمساعد يفهم صيغاً كثيرة، ولا يشترط كلمة بعينها.</p>
+    <p>المساعد يحتاج متصفحاً يدعم التعرف على الكلام (Chrome أو Edge)، ويحتاج إذن الميكروفون. وكل الأوامر متاحة بالكيبورد لو الميكروفون غير متاح.</p>
+  </details>
+</section>
+<p id="voice-status"></p>
+<p id="live" class="sr-only" role="status" aria-live="polite"></p>
+<p id="alert" class="sr-only" role="alert" aria-live="assertive"></p>
+<script>window.LESSON=4;</script>
+<main id="main" tabindex="-1">
+<h1>الدرس الرابع: أماكن مختلفة، كائنات حية مختلفة (4-1)</h1>
+<p>مرجع كتاب الوزارة: الصفحات 16–19</p>
+<div class="row"><button type="button" class="primary" id="read-all">🔊 اقرأ الدرس كاملاً</button><button type="button" data-read-title>🔊 اقرأ عنوان الدرس</button></div>
+<nav class="sections" aria-label="أقسام الدرس"><ul><li><a href="#goal">الهدف التعليمي</a></li><li><a href="#intro">المقدمة</a></li><li><a href="#explain">الشرح العلمي</a></li><li><a href="#examples">الأمثلة</a></li><li><a href="#images">الصور والأوصاف</a></li><li><a href="#video">الفيديو التعليمي</a></li><li><li><a href="#activities">الأنشطة التفاعلية</a></li><li><a href="#quiz">التقويم والنتيجة</a></li></ul></nav>
+<section class="part" id="goal" aria-labelledby="goal-h">
+<h2 id="goal-h" tabindex="-1">الهدف التعليمي</h2>
+<article class="block">
+<div class="readable"><p>أن يحدد الطالب مفهوم الموطن والتكيف، وأن يميز بين خصائص الكائنات الحية التي تعيش في الصحراء وتلك التي تعيش على ضفاف نهر النيل، وأن يفسر علاقة التكيف ببقاء الكائن الحي، بنسبة صحة لا تقل عن 80%.</p></div>
+<button type="button" class="read" data-read aria-label="اقرأ هذه الفقرة">🔊 اقرأ هذه الفقرة</button>
+</article>
+
+</section>
+<section class="part" id="intro" aria-labelledby="intro-h">
+<h2 id="intro-h" tabindex="-1">المقدمة</h2>
+<article class="block">
+<div class="readable"><p>تخيل أنك انتقلت من مكان مليء بالماء والنباتات إلى مكان صحراوي جاف. هل ستجد الكائنات الحية نفسها في المكانين؟ لماذا تختلف الكائنات التي تعيش في كل بيئة؟</p></div>
+<button type="button" class="read" data-read aria-label="اقرأ هذه الفقرة">🔊 اقرأ هذه الفقرة</button>
+</article>
+<h3>استمع إلى الأصوات</h3><p>هذه أصوات تقريبية مصنوعة إلكترونياً، وليست تسجيلات من الطبيعة.</p><div class="row"><button type="button" data-sound="water">🎵 صوت المياه عند النهر</button><button type="button" data-sound="bird">🎵 صوت الطيور عند النهر</button><button type="button" data-sound="wind">🎵 صوت الرياح في الصحراء</button><button type="button" data-sound="stop">⏹ أوقف الأصوات</button></div>
+</section>
+<section class="part" id="explain" aria-labelledby="explain-h">
+<h2 id="explain-h" tabindex="-1">الشرح العلمي</h2>
+<article class="block">
+<div class="readable"><h3>مفهوم الموطن</h3><p>الموطن هو المكان الذي يعيش فيه الكائن الحي. وتختلف الكائنات الحية التي يمكن أن تعيش في مكان ما حسب خصائص هذا المكان.</p></div>
+<button type="button" class="read" data-read aria-label="اقرأ هذه الفقرة: مفهوم الموطن">🔊 اقرأ هذه الفقرة</button>
+</article>
+<article class="block">
+<div class="readable"><h3>مفهوم التكيف</h3><p>التكيف هو تغير في أجزاء جسم الكائن الحي أو سلوكه يساعده على البقاء في موطن معين.</p></div>
+<button type="button" class="read" data-read aria-label="اقرأ هذه الفقرة: مفهوم التكيف">🔊 اقرأ هذه الفقرة</button>
+</article>
+<article class="block">
+<div class="readable"><h3>موطن ضفاف نهر النيل</h3><p>تتميز ضفاف نهر النيل بتوافر المياه ووجود تربة رطبة. ومن النباتات التي تعيش فيها اللوتس واللوف والبرتقال، ومن الحيوانات الضفدع والنحل والطائر المائي.</p></div>
+<button type="button" class="read" data-read aria-label="اقرأ هذه الفقرة: موطن ضفاف نهر النيل">🔊 اقرأ هذه الفقرة</button>
+</article>
+<article class="block">
+<div class="readable"><h3>موطن الصحراء</h3><p>تتميز الصحراء بقلة المياه وجفاف التربة. ومن النباتات التي تعيش فيها السنط والحنظل، ومن الحيوانات ثعلب الفنك واليربوع والسحلية.</p></div>
+<button type="button" class="read" data-read aria-label="اقرأ هذه الفقرة: موطن الصحراء">🔊 اقرأ هذه الفقرة</button>
+</article>
+<article class="block">
+<div class="readable"><h3>تكيف النباتات الصحراوية</h3><p>تمتلك بعض النباتات الصحراوية، مثل السنط، أوراقاً صغيرة تساعد على تقليل فقد الماء، كما تنمو جذورها عميقاً تحت الأرض للوصول إلى الماء.</p></div>
+<button type="button" class="read" data-read aria-label="اقرأ هذه الفقرة: تكيف النباتات الصحراوية">🔊 اقرأ هذه الفقرة</button>
+</article>
+<article class="block">
+<div class="readable"><h3>العلاقة بين الموطن والتكيف</h3><p>تحتاج الكائنات الحية إلى تكيف مناسب مع بيئتها حتى تستطيع البقاء فيها. فإذا انتقل كائن حي إلى بيئة تختلف عن موطنه، فقد يواجه صعوبة في البقاء بسبب اختلاف الظروف.</p></div>
+<button type="button" class="read" data-read aria-label="اقرأ هذه الفقرة: العلاقة بين الموطن والتكيف">🔊 اقرأ هذه الفقرة</button>
+</article>
+<h3>مقارنة بين البيئتين</h3><div class="tablewrap"><table><caption>ضفاف نهر النيل والصحراء</caption><thead><tr><th scope="col">وجه المقارنة</th><th scope="col">ضفاف نهر النيل</th><th scope="col">الصحراء</th></tr></thead><tbody id="cmp"><tr><th scope="row">كمية المياه</th><td>مياه وفيرة</td><td>مياه قليلة جداً</td></tr><tr><th scope="row">التربة</th><td>رطبة</td><td>جافة</td></tr><tr><th scope="row">النباتات</th><td>اللوتس واللوف والبرتقال</td><td>السنط والحنظل</td></tr><tr><th scope="row">الحيوانات</th><td>الضفدع والنحل والطائر المائي</td><td>ثعلب الفنك واليربوع والسحلية</td></tr></tbody></table></div>
+<div class="row"><button type="button" data-cmp="-1">المقارنة السابقة</button><button type="button" data-cmp="1">🔊 المقارنة التالية</button><button type="button" data-cmp="0">أعد المقارنة</button></div><p id="cmp-now" role="status"></p>
+</section>
+<section class="part" id="examples" aria-labelledby="examples-h">
+<h2 id="examples-h" tabindex="-1">الأمثلة</h2>
+<article class="block">
+<div class="readable"><h3>مثال 1</h3><p>أنت الآن أمام نموذج يتكون من منطقتين. المنطقة الأولى على اليمين تمثل الصحراء، وتتميز بسطح رملي جاف. والمنطقة الثانية على اليسار تمثل ضفاف نهر النيل، وتتميز بوجود الماء والتربة الرطبة.</p></div>
+<button type="button" class="read" data-read aria-label="اقرأ هذه الفقرة: مثال 1">🔊 اقرأ هذه الفقرة</button>
+</article>
+
+</section>
+<section class="part" id="images" aria-labelledby="images-h">
+<h2 id="images-h" tabindex="-1">الصور والأوصاف</h2>
+<div class="gallery"><figure>
+<div class="zoombox" tabindex="0" role="group" aria-label="صورة ضفاف نهر النيل، يمكن تكبيرها"><img src="images/nile.svg" alt="ضفاف نهر النيل: مياه وفيرة وتربة رطبة، ونباتات وحيوانات. في الرسم ماء أزرق أسفل الصورة وفوقه تربة بنية داكنة. على اليسار شجرة برتقال بثمار برتقالية، وعلى الماء زهرة لوتس وردية، وضفدع أخضر قرب الشاطئ، وطائر مائي أبيض على اليمين، ونحلة صفراء تطير في الوسط، وحشائش خضراء، وشمس في أعلى اليمين." width="400" height="300"></div>
+<figcaption class="readable"><h3>ضفاف نهر النيل</h3><p>ضفاف نهر النيل: مياه وفيرة وتربة رطبة، ونباتات وحيوانات.</p><p>في الرسم ماء أزرق أسفل الصورة وفوقه تربة بنية داكنة. على اليسار شجرة برتقال بثمار برتقالية، وعلى الماء زهرة لوتس وردية، وضفدع أخضر قرب الشاطئ، وطائر مائي أبيض على اليمين، ونحلة صفراء تطير في الوسط، وحشائش خضراء، وشمس في أعلى اليمين.</p></figcaption>
+<div class="row"><button type="button" class="read" data-read aria-label="اسمع وصف الصورة: ضفاف نهر النيل">🔊 اسمع وصف الصورة</button><button type="button" data-zoom="1" aria-label="تكبير صورة ضفاف نهر النيل">🔍+ تكبير</button><button type="button" data-zoom="-1" aria-label="تصغير صورة ضفاف نهر النيل">🔍− تصغير</button></div>
+</figure><figure>
+<div class="zoombox" tabindex="0" role="group" aria-label="صورة الصحراء، يمكن تكبيرها"><img src="images/desert.svg" alt="الصحراء: مياه قليلة جداً وتربة جافة. في الرسم رمال صفراء متموجة تملأ النصف السفلي، وشمس برتقالية كبيرة أعلى اليمين. على اليسار شجرة سنط أوراقها في مجموعات صغيرة، وعلى اليمين صخرة، وفي الأسفل ثمرتان مستديرتان من نبات الحنظل." width="400" height="300"></div>
+<figcaption class="readable"><h3>الصحراء</h3><p>الصحراء: مياه قليلة جداً وتربة جافة.</p><p>في الرسم رمال صفراء متموجة تملأ النصف السفلي، وشمس برتقالية كبيرة أعلى اليمين. على اليسار شجرة سنط أوراقها في مجموعات صغيرة، وعلى اليمين صخرة، وفي الأسفل ثمرتان مستديرتان من نبات الحنظل.</p></figcaption>
+<div class="row"><button type="button" class="read" data-read aria-label="اسمع وصف الصورة: الصحراء">🔊 اسمع وصف الصورة</button><button type="button" data-zoom="1" aria-label="تكبير صورة الصحراء">🔍+ تكبير</button><button type="button" data-zoom="-1" aria-label="تصغير صورة الصحراء">🔍− تصغير</button></div>
+</figure></div>
+</section>
+<section class="part" id="video" aria-labelledby="video-h">
+<h2 id="video-h" tabindex="-1">الفيديو التعليمي</h2>
+<p>فيديو قصير فيه شرح صوتي لكل ما يظهر على الشاشة. شغّله واسمع، ويمكنك قراءة الوصف المكتوب أسفله.</p>
+<video controls preload="metadata" playsinline poster="videos/lesson4.png" aria-label="فيديو تعليمي بصوت: أماكن مختلفة، كائنات حية مختلفة" aria-describedby="vdesc"><source src="videos/lesson4.mp4" type="video/mp4">متصفحك لا يشغل الفيديو. اقرأ الوصف أسفله.</source></video>
+<div class="block" id="vdesc"><div class="readable"><h3>وصف الفيديو ونصه</h3><ol><li>تظهر صورة ضفاف نهر النيل، ومكتوب تحتها: ضفاف نهر النيل: مياه وفيرة وتربة رطبة.</li><li>تظهر صورة ضفاف نهر النيل، ومكتوب تحتها: من كائناتها: اللوتس واللوف والبرتقال، والضفدع والنحل والطائر المائي.</li><li>تظهر صورة الصحراء، ومكتوب تحتها: الصحراء: مياه قليلة جداً وتربة جافة.</li><li>تظهر صورة الصحراء، ومكتوب تحتها: من كائناتها: السنط والحنظل، وثعلب الفنك واليربوع والسحلية.</li><li>تظهر صورة الصحراء، ومكتوب تحتها: أوراق السنط الصغيرة تقلل فقد الماء، وجذوره عميقة تصل إلى الماء.</li></ol></div><button type="button" class="read" data-read aria-label="اسمع وصف الفيديو">🔊 اسمع وصف الفيديو</button></div>
+</section>
+<section class="part" id="activities" aria-labelledby="activities-h">
+<h2 id="activities-h" tabindex="-1">الأنشطة التفاعلية</h2>
+<div class="acts" id="acts-container" data-lesson="4"></div></section>
+<section class="part" id="quiz" aria-labelledby="quiz-h">
+<h2 id="quiz-h" tabindex="-1">التقويم والنتيجة</h2>
+<p>أجب عن كل سؤال ثم اضغط تأكيد الإجابة. نسبة النجاح 80% على الأقل.</p><div id="exam"><fieldset class="q" data-answer="0" data-ok="" data-no="">
+<legend>1. ماذا يسمى المكان الذي يعيش فيه الكائن الحي؟</legend>
+<label class="opt"><input type="radio" name="q17" value="0"> <span>أ) الموطن</span></label>
+<label class="opt"><input type="radio" name="q17" value="1"> <span>ب) التصنيف</span></label>
+<label class="opt"><input type="radio" name="q17" value="2"> <span>ج) الملاحظة</span></label>
+<div class="row"><button type="button" data-q="read">🔊 اقرأ السؤال</button><button type="button" data-q="opts">🔊 اقرأ الاختيارات</button><button type="button" class="primary" data-q="check">تأكيد الإجابة</button></div>
+<p class="chosen"></p>
+<p class="feedback"></p>
+</fieldset>
+<fieldset class="q" data-answer="1" data-ok="" data-no="">
+<legend>2. أي من النباتات التالية يعيش في الصحراء؟</legend>
+<label class="opt"><input type="radio" name="q18" value="0"> <span>أ) اللوتس</span></label>
+<label class="opt"><input type="radio" name="q18" value="1"> <span>ب) السنط</span></label>
+<label class="opt"><input type="radio" name="q18" value="2"> <span>ج) البرتقال</span></label>
+<div class="row"><button type="button" data-q="read">🔊 اقرأ السؤال</button><button type="button" data-q="opts">🔊 اقرأ الاختيارات</button><button type="button" class="primary" data-q="check">تأكيد الإجابة</button></div>
+<p class="chosen"></p>
+<p class="feedback"></p>
+</fieldset>
+<fieldset class="q" data-answer="0" data-ok="" data-no="">
+<legend>3. ما المقصود بالتكيف؟</legend>
+<label class="opt"><input type="radio" name="q19" value="0"> <span>أ) تغير يساعد الكائن الحي على البقاء في موطنه</span></label>
+<label class="opt"><input type="radio" name="q19" value="1"> <span>ب) انتقال جميع الكائنات إلى مكان واحد</span></label>
+<label class="opt"><input type="radio" name="q19" value="2"> <span>ج) توقف الكائن الحي عن النمو</span></label>
+<div class="row"><button type="button" data-q="read">🔊 اقرأ السؤال</button><button type="button" data-q="opts">🔊 اقرأ الاختيارات</button><button type="button" class="primary" data-q="check">تأكيد الإجابة</button></div>
+<p class="chosen"></p>
+<p class="feedback"></p>
+</fieldset>
+<fieldset class="q" data-answer="0" data-ok="" data-no="">
+<legend>4. لماذا تمتلك بعض النباتات الصحراوية أوراقاً صغيرة؟</legend>
+<label class="opt"><input type="radio" name="q20" value="0"> <span>أ) لتقليل فقد الماء</span></label>
+<label class="opt"><input type="radio" name="q20" value="1"> <span>ب) لزيادة فقد الماء</span></label>
+<label class="opt"><input type="radio" name="q20" value="2"> <span>ج) لتقليل طول الجذور</span></label>
+<div class="row"><button type="button" data-q="read">🔊 اقرأ السؤال</button><button type="button" data-q="opts">🔊 اقرأ الاختيارات</button><button type="button" class="primary" data-q="check">تأكيد الإجابة</button></div>
+<p class="chosen"></p>
+<p class="feedback"></p>
+</fieldset>
+<fieldset class="q" data-answer="1" data-ok="" data-no="">
+<legend>5. ما الذي يميز ضفاف نهر النيل؟</legend>
+<label class="opt"><input type="radio" name="q21" value="0"> <span>أ) قلة المياه وجفاف التربة</span></label>
+<label class="opt"><input type="radio" name="q21" value="1"> <span>ب) وفرة المياه ورطوبة التربة</span></label>
+<label class="opt"><input type="radio" name="q21" value="2"> <span>ج) عدم وجود نباتات</span></label>
+<div class="row"><button type="button" data-q="read">🔊 اقرأ السؤال</button><button type="button" data-q="opts">🔊 اقرأ الاختيارات</button><button type="button" class="primary" data-q="check">تأكيد الإجابة</button></div>
+<p class="chosen"></p>
+<p class="feedback"></p>
+</fieldset>
+</div><p id="result" class="result">لم تظهر النتيجة بعد.</p><div class="row"><button type="button" id="result-read">🔊 اقرأ النتيجة</button><button type="button" id="retry">↻ أعد المحاولة</button></div>
+</section>
+<nav class="row" aria-label="التنقل بين الدروس"><a class="btn" id="prev-lesson" href="lesson3.html">→ الدرس السابق</a><a class="btn" href="index.html">⌂ الرئيسية</a><a class="btn" id="next-lesson" href="lesson5.html">الدرس التالي ←</a></nav>
+</main>
+
+<footer>
+  <p>العلوم، الصف الرابع الابتدائي، الفصل الدراسي الأول — نسخة الويب الناطقة.</p>
+</footer>
+<noscript><p class="notice">الصوت والأنشطة تحتاج إلى تشغيل JavaScript في المتصفح.</p></noscript>
+<script src="voice.js" defer></script>
+<script src="assist.js" defer></script>
+<script src="acts.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>

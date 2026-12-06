@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light" data-family="base">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>الدرس الخامس: الكائنات الحية الصحراوية (5-1)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">تجاوز إلى المحتوى الرئيسي</a>
+<div id="voice-banner" hidden></div>
+<header class="site">
+  <p class="brand">الدليل البصري الرقمي الناطق <span>أكتشف الطبيعة بحواسي — العلوم، الصف الرابع الابتدائي</span></p>
+  <nav aria-label="التنقل بين صفحات الموقع"><ul><li><a href="index.html">الرئيسية</a></li><li><a href="lesson1.html">الدرس الأول</a></li><li><a href="lesson2.html">الدرس الثاني</a></li><li><a href="lesson3.html">الدرس الثالث</a></li><li><a href="lesson4.html">الدرس الرابع</a></li><li><a href="lesson5.html" aria-current="page">الدرس الخامس</a></li><li><a href="guide.html">دليل المعلم</a></li></ul></nav>
+</header>
+<div class="toolbar" role="group" aria-label="أدوات الصوت والمساعد">
+  <button type="button" id="t-play">▶ تشغيل</button>
+  <button type="button" id="t-pause">⏸ إيقاف مؤقت</button>
+  <button type="button" id="t-resume">⏯ استكمال</button>
+  <button type="button" id="t-stop">⏹ إيقاف</button>
+  <button type="button" id="t-mic" aria-pressed="false">🎤 المساعد الصوتي</button>
+  <button type="button" id="t-set" aria-expanded="false" aria-controls="settings">⚙ إعدادات الوصول</button>
+</div>
+<section id="settings" aria-labelledby="set-h" hidden>
+  <h2 id="set-h">إعدادات الوصول</h2>
+  <div class="row">
+    <button type="button" id="font-down">أ− تصغير الخط</button>
+    <button type="button" id="font-up">أ+ تكبير الخط</button>
+    <output id="font-val">100%</output>
+  </div>
+  <div class="row">
+    <label for="theme">الألوان</label>
+    <select id="theme">
+      <option value="light">فاتح</option>
+      <option value="dark">داكن</option>
+      <option value="hc">تباين عالٍ</option>
+      <option value="cream">كريمي مريح</option>
+      <option value="blue">أزرق داكن</option>
+    </select>
+  </div>
+  <div class="row">
+    <label for="family">شكل الخط</label>
+    <select id="family">
+      <option value="base">افتراضي واضح</option>
+      <option value="naskh">نسخ</option>
+      <option value="kufi">كوفي</option>
+    </select>
+  </div>
+  <div class="row">
+    <label for="voice">الصوت العربي</label>
+    <select id="voice"></select>
+    <button type="button" id="test-voice">جرّب الصوت</button>
+  </div>
+  <div class="row">
+    <label for="rate">سرعة القراءة</label>
+    <input id="rate" type="range" min="0.5" max="2" step="0.1" value="1">
+    <output id="rate-val">1.0×</output>
+  </div>
+  <div class="row">
+    <label><input type="checkbox" id="autospeak" checked> اقرأ القسم الحالي تلقائياً عند بدء المساعد</label>
+  </div>
+  <div class="row"><button type="button" id="reset-settings">استعادة الإعدادات الافتراضية</button></div>
+  <details>
+    <summary>اختصارات لوحة المفاتيح والأوامر الصوتية</summary>
+    <p>الكيبورد: المسافة تشغيل أو إيقاف، السهم الشمال للقسم التالي، السهم اليمين للقسم السابق، حرف ر للتكرار، حرف س للإيقاف، حرف ه للمساعدة، حرف م للرئيسية.</p>
+    <p>الصوت: ابدأ، شغل، اقرأ، التالي، السابق، كمّل، أعد، وقف، مساعدة، القائمة، افتح الدرس الأول، الامتحان، أسرع، أبطأ. والمساعد يفهم صيغاً كثيرة، ولا يشترط كلمة بعينها.</p>
+    <p>المساعد يحتاج متصفحاً يدعم التعرف على الكلام (Chrome أو Edge)، ويحتاج إذن الميكروفون. وكل الأوامر متاحة بالكيبورد لو الميكروفون غير متاح.</p>
+  </details>
+</section>
+<p id="voice-status"></p>
+<p id="live" class="sr-only" role="status" aria-live="polite"></p>
+<p id="alert" class="sr-only" role="alert" aria-live="assertive"></p>
+<script>window.LESSON=5;</script>
+<main id="main" tabindex="-1">
+<h1>الدرس الخامس: الكائنات الحية الصحراوية (5-1)</h1>
+<p>مرجع كتاب الوزارة: الصفحات 20–23</p>
+<div class="row"><button type="button" class="primary" id="read-all">🔊 اقرأ الدرس كاملاً</button><button type="button" data-read-title>🔊 اقرأ عنوان الدرس</button></div>
+<nav class="sections" aria-label="أقسام الدرس"><ul><li><a href="#goal">الهدف التعليمي</a></li><li><a href="#intro">المقدمة</a></li><li><a href="#explain">الشرح العلمي</a></li><li><a href="#examples">الأمثلة</a></li><li><a href="#images">الصور والأوصاف</a></li><li><a href="#video">الفيديو التعليمي</a></li><li><li><a href="#activities">الأنشطة التفاعلية</a></li><li><a href="#quiz">التقويم والنتيجة</a></li></ul></nav>
+<section class="part" id="goal" aria-labelledby="goal-h">
+<h2 id="goal-h" tabindex="-1">الهدف التعليمي</h2>
+<article class="block">
+<div class="readable"><p>أن يحدد الطالب خصائص الكائنات الحية الصحراوية، وأن يفسر دور هذه الخصائص في مساعدتها على التكيف مع البيئة الصحراوية، وأن يميز بين طرق معيشة الحيوانات الصحراوية، بنسبة صحة لا تقل عن 80%.</p></div>
+<button type="button" class="read" data-read aria-label="اقرأ هذه الفقرة">🔊 اقرأ هذه الفقرة</button>
+</article>
+
+</section>
+<section class="part" id="intro" aria-labelledby="intro-h">
+<h2 id="intro-h" tabindex="-1">المقدمة</h2>
+<article class="block">
+<div class="readable"><p>هل تستطيع الحيوانات العيش في الصحراء رغم ارتفاع درجة الحرارة وقلة المياه؟ نعم، تمتلك بعض الحيوانات خصائص جسمية وطرق معيشة تساعدها على البقاء في هذه البيئة.</p></div>
+<button type="button" class="read" data-read aria-label="اقرأ هذه الفقرة">🔊 اقرأ هذه الفقرة</button>
+</article>
+<h3>استمع إلى الأصوات</h3><p>هذه أصوات تقريبية مصنوعة إلكترونياً، وليست تسجيلات من الطبيعة.</p><div class="row"><button type="button" data-sound="wind">🎵 صوت الرياح الصحراوية</button><button type="button" data-sound="day">🎵 محاكاة النهار: رياح والحيوانات مختبئة</button><button type="button" data-sound="night">🎵 محاكاة الليل: أصوات ليلية والحيوانات نشطة</button><button type="button" data-sound="stop">⏹ أوقف الأصوات</button></div>
+</section>
+<section class="part" id="explain" aria-labelledby="explain-h">
+<h2 id="explain-h" tabindex="-1">الشرح العلمي</h2>
+<article class="block">
+<div class="readable"><h3>البيئة الصحراوية</h3><p>تتميز الصحراء بارتفاع درجة الحرارة وقلة المياه وجفاف التربة. لذلك تحتاج الكائنات الحية التي تعيش فيها إلى خصائص تساعدها على تحمل هذه الظروف.</p></div>
+<button type="button" class="read" data-read aria-label="اقرأ هذه الفقرة: البيئة الصحراوية">🔊 اقرأ هذه الفقرة</button>
+</article>
+<article class="block">
+<div class="readable"><h3>ثعلب الفنك</h3><p>ثعلب الفنك من الحيوانات التي تعيش في صحاري مصر. يمتلك أذنين كبيرتين تساعدان على تبريد الجسم عن طريق خروج الحرارة الزائدة.</p></div>
+<button type="button" class="read" data-read aria-label="اقرأ هذه الفقرة: ثعلب الفنك">🔊 اقرأ هذه الفقرة</button>
+</article>
+<article class="block">
+<div class="readable"><h3>فرو باطن القدمين</h3><p>يمتلك ثعلب الفنك فرواً كثيفاً في باطن قدميه، يساعد على حماية قدميه من حرارة الرمال الساخنة أثناء المشي.</p></div>
+<button type="button" class="read" data-read aria-label="اقرأ هذه الفقرة: فرو باطن القدمين">🔊 اقرأ هذه الفقرة</button>
+</article>
+<article class="block">
+<div class="readable"><h3>اليربوع</h3><p>اليربوع حيوان صحراوي يمتلك أرجلاً خلفية طويلة تساعده على القفز والتحرك بسرعة، مما يقلل مدة ملامسة جسمه للأرض الساخنة.</p></div>
+<button type="button" class="read" data-read aria-label="اقرأ هذه الفقرة: اليربوع">🔊 اقرأ هذه الفقرة</button>
+</article>
+<article class="block">
+<div class="readable"><h3>النشاط الليلي</h3><p>تنشط العديد من الحيوانات الصحراوية ليلاً عندما تنخفض درجة الحرارة، وذلك لتجنب حرارة النهار.</p></div>
+<button type="button" class="read" data-read aria-label="اقرأ هذه الفقرة: النشاط الليلي">🔊 اقرأ هذه الفقرة</button>
+</article>
+<article class="block">
+<div class="readable"><h3>الاختباء نهاراً</h3><p>تختبئ بعض الحيوانات خلال النهار في جحور باردة تحت الأرض أو في ظلال الصخور.</p></div>
+<button type="button" class="read" data-read aria-label="اقرأ هذه الفقرة: الاختباء نهاراً">🔊 اقرأ هذه الفقرة</button>
+</article>
+<article class="block">
+<div class="readable"><h3>طرق الحصول على الماء</h3><p>تختلف الحيوانات الصحراوية في طريقة حصولها على الماء. فالجمال تستطيع شرب كمية كبيرة من الماء في دفعة واحدة وتخزينها داخل أجسامها، وبعض الحيوانات الصحراوية لا تشرب الماء إلا نادراً وتعتمد على الماء الموجود في غذائها.</p></div>
+<button type="button" class="read" data-read aria-label="اقرأ هذه الفقرة: طرق الحصول على الماء">🔊 اقرأ هذه الفقرة</button>
+</article>
+
+</section>
+<section class="part" id="examples" aria-labelledby="examples-h">
+<h2 id="examples-h" tabindex="-1">الأمثلة</h2>
+<article class="block">
+<div class="readable"><h3>مثال 1</h3><p>تخيل حيواناً صغيراً يعيش في الصحراء، وله أذنان كبيرتان مقارنة بحجم رأسه. تساعده أذناه على التخلص من الحرارة الزائدة. وتغطي باطن قدميه طبقة من الفرو الكثيف، تحميه من الرمال الساخنة.</p></div>
+<button type="button" class="read" data-read aria-label="اقرأ هذه الفقرة: مثال 1">🔊 اقرأ هذه الفقرة</button>
+</article>
+<article class="block">
+<div class="readable"><h3>مثال 2</h3><p>اليربوع حيوان صحراوي صغير، يمتلك رجلين خلفيتين طويلتين مقارنة برجليه الأماميتين. يستخدم رجليه الخلفيتين في القفز والتحرك بسرعة، مما يقلل ملامسته للأرض الساخنة.</p></div>
+<button type="button" class="read" data-read aria-label="اقرأ هذه الفقرة: مثال 2">🔊 اقرأ هذه الفقرة</button>
+</article>
+<article class="block">
+<div class="readable"><h3>مثال 3</h3><p>عندما تشتد حرارة الشمس خلال النهار، تختبئ بعض الحيوانات الصحراوية داخل جحور تحت الأرض. وعندما تنخفض درجة الحرارة ليلاً، تخرج للبحث عن الغذاء.</p></div>
+<button type="button" class="read" data-read aria-label="اقرأ هذه الفقرة: مثال 3">🔊 اقرأ هذه الفقرة</button>
+</article>
+
+</section>
+<section class="part" id="images" aria-labelledby="images-h">
+<h2 id="images-h" tabindex="-1">الصور والأوصاف</h2>
+<div class="gallery"><figure>
+<div class="zoombox" tabindex="0" role="group" aria-label="صورة ثعلب الفنك، يمكن تكبيرها"><img src="images/fennec.svg" alt="ثعلب الفنك: حيوان صغير يعيش في الصحراء، له أذنان كبيرتان مقارنة بحجم رأسه. في الرسم ثعلب فنك لونه رملي فاتح. رأسه على اليسار، وفوقه أذنان كبيرتان جداً مثلثتا الشكل من الداخل وردي. له عينان وأنف أسود، وأربع أرجل، وذيل كثيف على اليمين." width="400" height="300"></div>
+<figcaption class="readable"><h3>ثعلب الفنك</h3><p>ثعلب الفنك: حيوان صغير يعيش في الصحراء، له أذنان كبيرتان مقارنة بحجم رأسه.</p><p>في الرسم ثعلب فنك لونه رملي فاتح. رأسه على اليسار، وفوقه أذنان كبيرتان جداً مثلثتا الشكل من الداخل وردي. له عينان وأنف أسود، وأربع أرجل، وذيل كثيف على اليمين.</p></figcaption>
+<div class="row"><button type="button" class="read" data-read aria-label="اسمع وصف الصورة: ثعلب الفنك">🔊 اسمع وصف الصورة</button><button type="button" data-zoom="1" aria-label="تكبير صورة ثعلب الفنك">🔍+ تكبير</button><button type="button" data-zoom="-1" aria-label="تصغير صورة ثعلب الفنك">🔍− تصغير</button></div>
+</figure><figure>
+<div class="zoombox" tabindex="0" role="group" aria-label="صورة باطن قدم ثعلب الفنك، يمكن تكبيرها"><img src="images/fennec-paw.svg" alt="باطن قدم ثعلب الفنك تغطيه طبقة من الفرو الكثيف. رسم مكبر لباطن القدم: شكل بيضاوي رملي اللون، في أعلاه أربع وسائد أصابع، وتغطي باطنه خطوط قصيرة كثيرة تمثل الفرو الكثيف." width="400" height="300"></div>
+<figcaption class="readable"><h3>باطن قدم ثعلب الفنك</h3><p>باطن قدم ثعلب الفنك تغطيه طبقة من الفرو الكثيف.</p><p>رسم مكبر لباطن القدم: شكل بيضاوي رملي اللون، في أعلاه أربع وسائد أصابع، وتغطي باطنه خطوط قصيرة كثيرة تمثل الفرو الكثيف.</p></figcaption>
+<div class="row"><button type="button" class="read" data-read aria-label="اسمع وصف الصورة: باطن قدم ثعلب الفنك">🔊 اسمع وصف الصورة</button><button type="button" data-zoom="1" aria-label="تكبير صورة باطن قدم ثعلب الفنك">🔍+ تكبير</button><button type="button" data-zoom="-1" aria-label="تصغير صورة باطن قدم ثعلب الفنك">🔍− تصغير</button></div>
+</figure><figure>
+<div class="zoombox" tabindex="0" role="group" aria-label="صورة اليربوع، يمكن تكبيرها"><img src="images/jerboa.svg" alt="اليربوع: حيوان صحراوي صغير، رجلاه الخلفيتان طويلتان مقارنة برجليه الأماميتين. في الرسم يربوع نراه من الجانب ورأسه إلى اليمين. رجلاه الخلفيتان طويلتان جداً ومثنيتان أسفل الجسم، ورجله الأمامية قصيرة جداً قرب الصدر. له أذنان وعين سوداء، وذيل طويل ينتهي بخصلة داكنة على اليسار." width="400" height="300"></div>
+<figcaption class="readable"><h3>اليربوع</h3><p>اليربوع: حيوان صحراوي صغير، رجلاه الخلفيتان طويلتان مقارنة برجليه الأماميتين.</p><p>في الرسم يربوع نراه من الجانب ورأسه إلى اليمين. رجلاه الخلفيتان طويلتان جداً ومثنيتان أسفل الجسم، ورجله الأمامية قصيرة جداً قرب الصدر. له أذنان وعين سوداء، وذيل طويل ينتهي بخصلة داكنة على اليسار.</p></figcaption>
+<div class="row"><button type="button" class="read" data-read aria-label="اسمع وصف الصورة: اليربوع">🔊 اسمع وصف الصورة</button><button type="button" data-zoom="1" aria-label="تكبير صورة اليربوع">🔍+ تكبير</button><button type="button" data-zoom="-1" aria-label="تصغير صورة اليربوع">🔍− تصغير</button></div>
+</figure><figure>
+<div class="zoombox" tabindex="0" role="group" aria-label="صورة الجمل، يمكن تكبيرها"><img src="images/camel.svg" alt="الجمل: من الحيوانات التي تعيش في الصحراء، ويستطيع شرب كمية كبيرة من الماء في دفعة واحدة. في الرسم جمل نراه من الجانب ورأسه إلى اليمين، لونه بني فاتح، على ظهره سنام واحد، وله رقبة طويلة منحنية وأربع أرجل طويلة وذيل." width="400" height="300"></div>
+<figcaption class="readable"><h3>الجمل</h3><p>الجمل: من الحيوانات التي تعيش في الصحراء، ويستطيع شرب كمية كبيرة من الماء في دفعة واحدة.</p><p>في الرسم جمل نراه من الجانب ورأسه إلى اليمين، لونه بني فاتح، على ظهره سنام واحد، وله رقبة طويلة منحنية وأربع أرجل طويلة وذيل.</p></figcaption>
+<div class="row"><button type="button" class="read" data-read aria-label="اسمع وصف الصورة: الجمل">🔊 اسمع وصف الصورة</button><button type="button" data-zoom="1" aria-label="تكبير صورة الجمل">🔍+ تكبير</button><button type="button" data-zoom="-1" aria-label="تصغير صورة الجمل">🔍− تصغير</button></div>
+</figure><figure>
+<div class="zoombox" tabindex="0" role="group" aria-label="صورة جحر تحت الأرض، يمكن تكبيرها"><img src="images/burrow.svg" alt="جحر بارد تحت سطح الأرض يختبئ فيه الحيوان نهاراً. رسم مقطعي للأرض: في الأعلى سماء وشمس وصخرة فوق سطح الرمل. من سطح الأرض على اليسار يبدأ ممر داكن ينزل ثم يتسع إلى حجرة تحت الأرض يجلس فيها يربوع." width="400" height="300"></div>
+<figcaption class="readable"><h3>جحر تحت الأرض</h3><p>جحر بارد تحت سطح الأرض يختبئ فيه الحيوان نهاراً.</p><p>رسم مقطعي للأرض: في الأعلى سماء وشمس وصخرة فوق سطح الرمل. من سطح الأرض على اليسار يبدأ ممر داكن ينزل ثم يتسع إلى حجرة تحت الأرض يجلس فيها يربوع.</p></figcaption>
+<div class="row"><button type="button" class="read" data-read aria-label="اسمع وصف الصورة: جحر تحت الأرض">🔊 اسمع وصف الصورة</button><button type="button" data-zoom="1" aria-label="تكبير صورة جحر تحت الأرض">🔍+ تكبير</button><button type="button" data-zoom="-1" aria-label="تصغير صورة جحر تحت الأرض">🔍− تصغير</button></div>
+</figure><figure>
+<div class="zoombox" tabindex="0" role="group" aria-label="صورة الليل والنهار في الصحراء، يمكن تكبيرها"><img src="images/day-night.svg" alt="في الليل يخرج الحيوان للبحث عن الغذاء، وفي النهار يختبئ. الصورة مقسومة إلى نصفين. النصف الأيسر ليل: سماء داكنة وهلال ونجوم، ويربوع خارج يتحرك على الرمل. النصف الأيمن نهار: سماء فاتحة وشمس، وصخرة تحتها فتحة جحر، والحيوان مختبئ لا يظهر." width="400" height="300"></div>
+<figcaption class="readable"><h3>الليل والنهار في الصحراء</h3><p>في الليل يخرج الحيوان للبحث عن الغذاء، وفي النهار يختبئ.</p><p>الصورة مقسومة إلى نصفين. النصف الأيسر ليل: سماء داكنة وهلال ونجوم، ويربوع خارج يتحرك على الرمل. النصف الأيمن نهار: سماء فاتحة وشمس، وصخرة تحتها فتحة جحر، والحيوان مختبئ لا يظهر.</p></figcaption>
+<div class="row"><button type="button" class="read" data-read aria-label="اسمع وصف الصورة: الليل والنهار في الصحراء">🔊 اسمع وصف الصورة</button><button type="button" data-zoom="1" aria-label="تكبير صورة الليل والنهار في الصحراء">🔍+ تكبير</button><button type="button" data-zoom="-1" aria-label="تصغير صورة الليل والنهار في الصحراء">🔍− تصغير</button></div>
+</figure></div>
+</section>
+<section class="part" id="video" aria-labelledby="video-h">
+<h2 id="video-h" tabindex="-1">الفيديو التعليمي</h2>
+<p>فيديو قصير فيه شرح صوتي لكل ما يظهر على الشاشة. شغّله واسمع، ويمكنك قراءة الوصف المكتوب أسفله.</p>
+<video controls preload="metadata" playsinline poster="videos/lesson5.png" aria-label="فيديو تعليمي بصوت: الكائنات الحية الصحراوية" aria-describedby="vdesc"><source src="videos/lesson5.mp4" type="video/mp4">متصفحك لا يشغل الفيديو. اقرأ الوصف أسفله.</source></video>
+<div class="block" id="vdesc"><div class="readable"><h3>وصف الفيديو ونصه</h3><ol><li>تظهر صورة ثعلب الفنك، ومكتوب تحتها: أذنا ثعلب الفنك الكبيرتان تساعدان على خروج الحرارة الزائدة.</li><li>تظهر صورة باطن قدم ثعلب الفنك، ومكتوب تحتها: الفرو الكثيف في باطن القدمين يحميهما من الرمال الساخنة.</li><li>تظهر صورة اليربوع، ومكتوب تحتها: رجلا اليربوع الخلفيتان الطويلتان تساعدانه على القفز بسرعة.</li><li>تظهر صورة جحر تحت الأرض، ومكتوب تحتها: في النهار تختبئ بعض الحيوانات في جحور باردة أو في ظلال الصخور.</li><li>تظهر صورة الليل والنهار في الصحراء، ومكتوب تحتها: ليلاً تنخفض درجة الحرارة، فتنشط حيوانات صحراوية كثيرة.</li><li>تظهر صورة الجمل، ومكتوب تحتها: الجمال تشرب كمية كبيرة من الماء دفعة واحدة.</li></ol></div><button type="button" class="read" data-read aria-label="اسمع وصف الفيديو">🔊 اسمع وصف الفيديو</button></div>
+</section>
+<section class="part" id="activities" aria-labelledby="activities-h">
+<h2 id="activities-h" tabindex="-1">الأنشطة التفاعلية</h2>
+<div class="acts" id="acts-container" data-lesson="5"></div></section>
+<section class="part" id="quiz" aria-labelledby="quiz-h">
+<h2 id="quiz-h" tabindex="-1">التقويم والنتيجة</h2>
+<p>أجب عن كل سؤال ثم اضغط تأكيد الإجابة. نسبة النجاح 80% على الأقل.</p><div id="exam"><fieldset class="q" data-answer="1" data-ok="" data-no="">
+<legend>1. لماذا يمتلك ثعلب الفنك أذنين كبيرتين؟</legend>
+<label class="opt"><input type="radio" name="q11" value="0"> <span>أ) لسماع الأصوات البعيدة فقط</span></label>
+<label class="opt"><input type="radio" name="q11" value="1"> <span>ب) للسماح بخروج حرارة الجسم والحفاظ على برودته</span></label>
+<label class="opt"><input type="radio" name="q11" value="2"> <span>ج) للطيران</span></label>
+<div class="row"><button type="button" data-q="read">🔊 اقرأ السؤال</button><button type="button" data-q="opts">🔊 اقرأ الاختيارات</button><button type="button" class="primary" data-q="check">تأكيد الإجابة</button></div>
+<p class="chosen"></p>
+<p class="feedback"></p>
+</fieldset>
+<fieldset class="q" data-answer="0" data-ok="" data-no="">
+<legend>2. ما فائدة الفرو الكثيف الموجود في باطن قدمي ثعلب الفنك؟</legend>
+<label class="opt"><input type="radio" name="q12" value="0"> <span>أ) حماية القدمين من الرمال الساخنة</span></label>
+<label class="opt"><input type="radio" name="q12" value="1"> <span>ب) زيادة حرارة القدمين</span></label>
+<label class="opt"><input type="radio" name="q12" value="2"> <span>ج) مساعدته على الطيران</span></label>
+<div class="row"><button type="button" data-q="read">🔊 اقرأ السؤال</button><button type="button" data-q="opts">🔊 اقرأ الاختيارات</button><button type="button" class="primary" data-q="check">تأكيد الإجابة</button></div>
+<p class="chosen"></p>
+<p class="feedback"></p>
+</fieldset>
+<fieldset class="q" data-answer="0" data-ok="" data-no="">
+<legend>3. ما الجزء الذي يستخدمه اليربوع للقفز والتحرك بسرعة؟</legend>
+<label class="opt"><input type="radio" name="q13" value="0"> <span>أ) الأرجل الخلفية الطويلة</span></label>
+<label class="opt"><input type="radio" name="q13" value="1"> <span>ب) الأذنان</span></label>
+<label class="opt"><input type="radio" name="q13" value="2"> <span>ج) الذيل فقط</span></label>
+<div class="row"><button type="button" data-q="read">🔊 اقرأ السؤال</button><button type="button" data-q="opts">🔊 اقرأ الاختيارات</button><button type="button" class="primary" data-q="check">تأكيد الإجابة</button></div>
+<p class="chosen"></p>
+<p class="feedback"></p>
+</fieldset>
+<fieldset class="q" data-answer="0" data-ok="" data-no="">
+<legend>4. لماذا تختبئ بعض الحيوانات الصحراوية خلال النهار؟</legend>
+<label class="opt"><input type="radio" name="q14" value="0"> <span>أ) لأن الجو شديد الحرارة</span></label>
+<label class="opt"><input type="radio" name="q14" value="1"> <span>ب) لأن الجو شديد البرودة</span></label>
+<label class="opt"><input type="radio" name="q14" value="2"> <span>ج) لأنها لا تحتاج إلى الغذاء</span></label>
+<div class="row"><button type="button" data-q="read">🔊 اقرأ السؤال</button><button type="button" data-q="opts">🔊 اقرأ الاختيارات</button><button type="button" class="primary" data-q="check">تأكيد الإجابة</button></div>
+<p class="chosen"></p>
+<p class="feedback"></p>
+</fieldset>
+<fieldset class="q" data-answer="1" data-ok="" data-no="">
+<legend>5. متى تنشط العديد من الحيوانات الصحراوية؟</legend>
+<label class="opt"><input type="radio" name="q15" value="0"> <span>أ) أثناء ارتفاع درجة الحرارة نهاراً</span></label>
+<label class="opt"><input type="radio" name="q15" value="1"> <span>ب) ليلاً عندما تنخفض درجة الحرارة</span></label>
+<label class="opt"><input type="radio" name="q15" value="2"> <span>ج) طوال النهار فقط</span></label>
+<div class="row"><button type="button" data-q="read">🔊 اقرأ السؤال</button><button type="button" data-q="opts">🔊 اقرأ الاختيارات</button><button type="button" class="primary" data-q="check">تأكيد الإجابة</button></div>
+<p class="chosen"></p>
+<p class="feedback"></p>
+</fieldset>
+</div><p id="result" class="result">لم تظهر النتيجة بعد.</p><div class="row"><button type="button" id="result-read">🔊 اقرأ النتيجة</button><button type="button" id="retry">↻ أعد المحاولة</button></div>
+</section>
+<nav class="row" aria-label="التنقل بين الدروس"><a class="btn" id="prev-lesson" href="lesson4.html">→ الدرس السابق</a><a class="btn" href="index.html">⌂ الرئيسية</a><p>هذا آخر درس في الفصل.</p></nav>
+</main>
+
+<footer>
+  <p>العلوم، الصف الرابع الابتدائي، الفصل الدراسي الأول — نسخة الويب الناطقة.</p>
+</footer>
+<noscript><p class="notice">الصوت والأنشطة تحتاج إلى تشغيل JavaScript في المتصفح.</p></noscript>
+<script src="voice.js" defer></script>
+<script src="assist.js" defer></script>
+<script src="acts.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>

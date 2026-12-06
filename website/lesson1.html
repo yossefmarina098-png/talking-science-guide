@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light" data-family="base">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>الدرس الأول: لنبحث عن الكائنات الحية (1-1)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">تجاوز إلى المحتوى الرئيسي</a>
+<div id="voice-banner" hidden></div>
+<header class="site">
+  <p class="brand">الدليل البصري الرقمي الناطق <span>أكتشف الطبيعة بحواسي — العلوم، الصف الرابع الابتدائي</span></p>
+  <nav aria-label="التنقل بين صفحات الموقع"><ul><li><a href="index.html">الرئيسية</a></li><li><a href="lesson1.html" aria-current="page">الدرس الأول</a></li><li><a href="lesson2.html">الدرس الثاني</a></li><li><a href="lesson3.html">الدرس الثالث</a></li><li><a href="lesson4.html">الدرس الرابع</a></li><li><a href="lesson5.html">الدرس الخامس</a></li><li><a href="guide.html">دليل المعلم</a></li></ul></nav>
+</header>
+<div class="toolbar" role="group" aria-label="أدوات الصوت والمساعد">
+  <button type="button" id="t-play">▶ تشغيل</button>
+  <button type="button" id="t-pause">⏸ إيقاف مؤقت</button>
+  <button type="button" id="t-resume">⏯ استكمال</button>
+  <button type="button" id="t-stop">⏹ إيقاف</button>
+  <button type="button" id="t-mic" aria-pressed="false">🎤 المساعد الصوتي</button>
+  <button type="button" id="t-set" aria-expanded="false" aria-controls="settings">⚙ إعدادات الوصول</button>
+</div>
+<section id="settings" aria-labelledby="set-h" hidden>
+  <h2 id="set-h">إعدادات الوصول</h2>
+  <div class="row">
+    <button type="button" id="font-down">أ− تصغير الخط</button>
+    <button type="button" id="font-up">أ+ تكبير الخط</button>
+    <output id="font-val">100%</output>
+  </div>
+  <div class="row">
+    <label for="theme">الألوان</label>
+    <select id="theme">
+      <option value="light">فاتح</option>
+      <option value="dark">داكن</option>
+      <option value="hc">تباين عالٍ</option>
+      <option value="cream">كريمي مريح</option>
+      <option value="blue">أزرق داكن</option>
+    </select>
+  </div>
+  <div class="row">
+    <label for="family">شكل الخط</label>
+    <select id="family">
+      <option value="base">افتراضي واضح</option>
+      <option value="naskh">نسخ</option>
+      <option value="kufi">كوفي</option>
+    </select>
+  </div>
+  <div class="row">
+    <label for="voice">الصوت العربي</label>
+    <select id="voice"></select>
+    <button type="button" id="test-voice">جرّب الصوت</button>
+  </div>
+  <div class="row">
+    <label for="rate">سرعة القراءة</label>
+    <input id="rate" type="range" min="0.5" max="2" step="0.1" value="1">
+    <output id="rate-val">1.0×</output>
+  </div>
+  <div class="row">
+    <label><input type="checkbox" id="autospeak" checked> اقرأ القسم الحالي تلقائياً عند بدء المساعد</label>
+  </div>
+  <div class="row"><button type="button" id="reset-settings">استعادة الإعدادات الافتراضية</button></div>
+  <details>
+    <summary>اختصارات لوحة المفاتيح والأوامر الصوتية</summary>
+    <p>الكيبورد: المسافة تشغيل أو إيقاف، السهم الشمال للقسم التالي، السهم اليمين للقسم السابق، حرف ر للتكرار، حرف س للإيقاف، حرف ه للمساعدة، حرف م للرئيسية.</p>
+    <p>الصوت: ابدأ، شغل، اقرأ، التالي، السابق، كمّل، أعد، وقف، مساعدة، القائمة، افتح الدرس الأول، الامتحان، أسرع، أبطأ. والمساعد يفهم صيغاً كثيرة، ولا يشترط كلمة بعينها.</p>
+    <p>المساعد يحتاج متصفحاً يدعم التعرف على الكلام (Chrome أو Edge)، ويحتاج إذن الميكروفون. وكل الأوامر متاحة بالكيبورد لو الميكروفون غير متاح.</p>
+  </details>
+</section>
+<p id="voice-status"></p>
+<p id="live" class="sr-only" role="status" aria-live="polite"></p>
+<p id="alert" class="sr-only" role="alert" aria-live="assertive"></p>
+<script>window.LESSON=1;</script>
+<main id="main" tabindex="-1">
+<h1>الدرس الأول: لنبحث عن الكائنات الحية (1-1)</h1>
+<p>مرجع كتاب الوزارة: الصفحات 6–7</p>
+<div class="row"><button type="button" class="primary" id="read-all">🔊 اقرأ الدرس كاملاً</button><button type="button" data-read-title>🔊 اقرأ عنوان الدرس</button></div>
+<nav class="sections" aria-label="أقسام الدرس"><ul><li><a href="#goal">الهدف التعليمي</a></li><li><a href="#intro">المقدمة</a></li><li><a href="#explain">الشرح العلمي</a></li><li><a href="#examples">الأمثلة</a></li><li><a href="#images">الصور والأوصاف</a></li><li><a href="#video">الفيديو التعليمي</a></li><li><li><a href="#activities">الأنشطة التفاعلية</a></li><li><a href="#quiz">التقويم والنتيجة</a></li></ul></nav>
+<section class="part" id="goal" aria-labelledby="goal-h">
+<h2 id="goal-h" tabindex="-1">الهدف التعليمي</h2>
+<article class="block">
+<div class="readable"><p>أن يصنف الطالب الكائنات الحية إلى حيوانات ونباتات، وأن يميز بينها وبين الأشياء غير الحية، وأن يحدد ثلاثة أماكن يمكن أن توجد فيها الكائنات الحية، بنسبة صحة لا تقل عن 80% في الاختبار الإلكتروني.</p></div>
+<button type="button" class="read" data-read aria-label="اقرأ هذه الفقرة">🔊 اقرأ هذه الفقرة</button>
+</article>
+
+</section>
+<section class="part" id="intro" aria-labelledby="intro-h">
+<h2 id="intro-h" tabindex="-1">المقدمة</h2>
+<article class="block">
+<div class="readable"><p>استمع جيداً إلى الأصوات التالية. صوت عصفور، وصوت حركة أوراق شجرة، وصوت الرياح. هل جميع هذه الأشياء كائنات حية؟ هيا نكتشف معاً الكائنات الحية الموجودة في الطبيعة.</p></div>
+<button type="button" class="read" data-read aria-label="اقرأ هذه الفقرة">🔊 اقرأ هذه الفقرة</button>
+</article>
+<h3>استمع إلى الأصوات</h3><p>هذه أصوات تقريبية مصنوعة إلكترونياً، وليست تسجيلات من الطبيعة.</p><div class="row"><button type="button" data-sound="bird">🎵 صوت عصفور</button><button type="button" data-sound="leaves">🎵 صوت حركة أوراق شجرة</button><button type="button" data-sound="wind">🎵 صوت الرياح</button><button type="button" data-sound="stop">⏹ أوقف الأصوات</button></div>
+</section>
+<section class="part" id="explain" aria-labelledby="explain-h">
+<h2 id="explain-h" tabindex="-1">الشرح العلمي</h2>
+<article class="block">
+<div class="readable"><h3>مفهوم الكائنات الحية</h3><p>الكائنات الحية هي كائنات تقوم بعمليات تساعدها على الاستمرار في الحياة. فهي تتغذى وتتنفس وتنمو. ومن أمثلتها الإنسان والحيوانات والنباتات.</p></div>
+<button type="button" class="read" data-read aria-label="اقرأ هذه الفقرة: مفهوم الكائنات الحية">🔊 اقرأ هذه الفقرة</button>
+</article>
+<article class="block">
+<div class="readable"><h3>أنواع الكائنات الحية</h3><p>تنقسم الكائنات الحية التي نتناولها في هذا الدرس إلى مجموعتين أساسيتين. المجموعة الأولى هي الحيوانات مثل العصفور والفراشة والكلب والضفدع. والمجموعة الثانية هي النباتات مثل الأشجار والزهور والصبار.</p></div>
+<button type="button" class="read" data-read aria-label="اقرأ هذه الفقرة: أنواع الكائنات الحية">🔊 اقرأ هذه الفقرة</button>
+</article>
+<article class="block">
+<div class="readable"><h3>الأشياء غير الحية</h3><p>توجد حولنا أشياء غير حية مثل الصخور والماء والهواء. وهي تختلف عن الكائنات الحية لأنها لا تقوم بعمليات التغذي والتنفس والنمو بالطريقة التي تقوم بها الكائنات الحية.</p></div>
+<button type="button" class="read" data-read aria-label="اقرأ هذه الفقرة: الأشياء غير الحية">🔊 اقرأ هذه الفقرة</button>
+</article>
+<article class="block">
+<div class="readable"><h3>أماكن وجود الكائنات الحية</h3><p>تعيش الكائنات الحية في أماكن مختلفة. فقد نجدها بالقرب من الحشائش والأشجار حيث يتوافر الغذاء ويسهل الاختباء. وقد نجدها أسفل الأحجار أو في ظلال الصخور حيث تتوافر الرطوبة أو البرودة.</p></div>
+<button type="button" class="read" data-read aria-label="اقرأ هذه الفقرة: أماكن وجود الكائنات الحية">🔊 اقرأ هذه الفقرة</button>
+</article>
+<article class="block">
+<div class="readable"><h3>التكيف مع البيئة</h3><p>تستطيع بعض الكائنات الحية العيش في الأماكن الحارة والجافة مثل الصحراء، حيث تختبئ في ظلال الصخور أو تحت سطح الأرض.</p></div>
+<button type="button" class="read" data-read aria-label="اقرأ هذه الفقرة: التكيف مع البيئة">🔊 اقرأ هذه الفقرة</button>
+</article>
+
+</section>
+<section class="part" id="examples" aria-labelledby="examples-h">
+<h2 id="examples-h" tabindex="-1">الأمثلة</h2>
+<article class="block">
+<div class="readable"><h3>مثال 1</h3><p>الكائنات الحية نوعان أساسيان في درسنا. الحيوانات والنباتات. استمع إلى المثال التالي. العصفور حيوان، وشجرة النخيل نبات. أما الصخرة فهي شيء غير حي.</p></div>
+<button type="button" class="read" data-read aria-label="اقرأ هذه الفقرة: مثال 1">🔊 اقرأ هذه الفقرة</button>
+</article>
+
+</section>
+<section class="part" id="images" aria-labelledby="images-h">
+<h2 id="images-h" tabindex="-1">الصور والأوصاف</h2>
+<div class="gallery"><figure>
+<div class="zoombox" tabindex="0" role="group" aria-label="صورة عصفور، يمكن تكبيرها"><img src="images/bird.svg" alt="عصفور صغير، له جسم مغطى بالريش، ومنقار وجناحان ورجلان. في الرسم يظهر العصفور من الجانب ورأسه إلى اليمين. جسمه بيضاوي بني اللون في الوسط، ورأسه مستدير أعلى اليمين، ومنقاره أصفر برتقالي مثلث الشكل. يظهر جناح بني غامق على جانب الجسم، أما الجناح الآخر فيقع في الجانب الذي لا نراه. ذيله على اليسار، ورجلاه البرتقاليتان أسفل الجسم." width="400" height="300"></div>
+<figcaption class="readable"><h3>عصفور</h3><p>عصفور صغير، له جسم مغطى بالريش، ومنقار وجناحان ورجلان.</p><p>في الرسم يظهر العصفور من الجانب ورأسه إلى اليمين. جسمه بيضاوي بني اللون في الوسط، ورأسه مستدير أعلى اليمين، ومنقاره أصفر برتقالي مثلث الشكل. يظهر جناح بني غامق على جانب الجسم، أما الجناح الآخر فيقع في الجانب الذي لا نراه. ذيله على اليسار، ورجلاه البرتقاليتان أسفل الجسم.</p></figcaption>
+<div class="row"><button type="button" class="read" data-read aria-label="اسمع وصف الصورة: عصفور">🔊 اسمع وصف الصورة</button><button type="button" data-zoom="1" aria-label="تكبير صورة عصفور">🔍+ تكبير</button><button type="button" data-zoom="-1" aria-label="تصغير صورة عصفور">🔍− تصغير</button></div>
+</figure><figure>
+<div class="zoombox" tabindex="0" role="group" aria-label="صورة شجرة، يمكن تكبيرها"><img src="images/tree.svg" alt="شجرة لها جذع خشبي وفروع وأوراق. في الرسم جذع بني في المنتصف يبدأ من الأرض أسفل الصورة، وتتفرع منه فروع بنية إلى اليمين واليسار والأعلى، وفوقه مجموعة أوراق خضراء مستديرة تملأ أعلى الصورة." width="400" height="300"></div>
+<figcaption class="readable"><h3>شجرة</h3><p>شجرة لها جذع خشبي وفروع وأوراق.</p><p>في الرسم جذع بني في المنتصف يبدأ من الأرض أسفل الصورة، وتتفرع منه فروع بنية إلى اليمين واليسار والأعلى، وفوقه مجموعة أوراق خضراء مستديرة تملأ أعلى الصورة.</p></figcaption>
+<div class="row"><button type="button" class="read" data-read aria-label="اسمع وصف الصورة: شجرة">🔊 اسمع وصف الصورة</button><button type="button" data-zoom="1" aria-label="تكبير صورة شجرة">🔍+ تكبير</button><button type="button" data-zoom="-1" aria-label="تصغير صورة شجرة">🔍− تصغير</button></div>
+</figure><figure>
+<div class="zoombox" tabindex="0" role="group" aria-label="صورة صخرة، يمكن تكبيرها"><img src="images/rock.svg" alt="صخرة صلبة لا تتغذى ولا تتنفس ولا تنمو. في الرسم كتلة رمادية كبيرة غير منتظمة الشكل، لها حواف وزوايا وخطوط تشقق، تستقر على خط الأرض أسفل الصورة." width="400" height="300"></div>
+<figcaption class="readable"><h3>صخرة</h3><p>صخرة صلبة لا تتغذى ولا تتنفس ولا تنمو.</p><p>في الرسم كتلة رمادية كبيرة غير منتظمة الشكل، لها حواف وزوايا وخطوط تشقق، تستقر على خط الأرض أسفل الصورة.</p></figcaption>
+<div class="row"><button type="button" class="read" data-read aria-label="اسمع وصف الصورة: صخرة">🔊 اسمع وصف الصورة</button><button type="button" data-zoom="1" aria-label="تكبير صورة صخرة">🔍+ تكبير</button><button type="button" data-zoom="-1" aria-label="تصغير صورة صخرة">🔍− تصغير</button></div>
+</figure><figure>
+<div class="zoombox" tabindex="0" role="group" aria-label="صورة شجرة وصخور وحشائش، يمكن تكبيرها"><img src="images/habitat-garden.svg" alt="مكان فيه شجرة وصخور وحشائش. في الرسم شجرة خضراء ذات جذع بني على اليسار، وصخرتان رماديتان على اليمين، وحشائش خضراء قصيرة متفرقة على أرض بنية فاتحة أسفل الصورة." width="400" height="300"></div>
+<figcaption class="readable"><h3>شجرة وصخور وحشائش</h3><p>مكان فيه شجرة وصخور وحشائش.</p><p>في الرسم شجرة خضراء ذات جذع بني على اليسار، وصخرتان رماديتان على اليمين، وحشائش خضراء قصيرة متفرقة على أرض بنية فاتحة أسفل الصورة.</p></figcaption>
+<div class="row"><button type="button" class="read" data-read aria-label="اسمع وصف الصورة: شجرة وصخور وحشائش">🔊 اسمع وصف الصورة</button><button type="button" data-zoom="1" aria-label="تكبير صورة شجرة وصخور وحشائش">🔍+ تكبير</button><button type="button" data-zoom="-1" aria-label="تصغير صورة شجرة وصخور وحشائش">🔍− تصغير</button></div>
+</figure><figure>
+<div class="zoombox" tabindex="0" role="group" aria-label="صورة خريطة مفاهيم الكائنات الحية، يمكن تكبيرها"><img src="images/concept-map.svg" alt="خريطة مفاهيم: الكائنات الحية تتفرع إلى الحيوانات والنباتات. في أعلى الوسط مربع أصفر مكتوب فيه: الكائنات الحية. يخرج منه خط يتفرع إلى فرعين: مربع أزرق على اليمين مكتوب فيه: الحيوانات، ومربع أخضر على اليسار مكتوب فيه: النباتات." width="400" height="300"></div>
+<figcaption class="readable"><h3>خريطة مفاهيم الكائنات الحية</h3><p>خريطة مفاهيم: الكائنات الحية تتفرع إلى الحيوانات والنباتات.</p><p>في أعلى الوسط مربع أصفر مكتوب فيه: الكائنات الحية. يخرج منه خط يتفرع إلى فرعين: مربع أزرق على اليمين مكتوب فيه: الحيوانات، ومربع أخضر على اليسار مكتوب فيه: النباتات.</p></figcaption>
+<div class="row"><button type="button" class="read" data-read aria-label="اسمع وصف الصورة: خريطة مفاهيم الكائنات الحية">🔊 اسمع وصف الصورة</button><button type="button" data-zoom="1" aria-label="تكبير صورة خريطة مفاهيم الكائنات الحية">🔍+ تكبير</button><button type="button" data-zoom="-1" aria-label="تصغير صورة خريطة مفاهيم الكائنات الحية">🔍− تصغير</button></div>
+</figure></div>
+</section>
+<section class="part" id="video" aria-labelledby="video-h">
+<h2 id="video-h" tabindex="-1">الفيديو التعليمي</h2>
+<p>فيديو قصير فيه شرح صوتي لكل ما يظهر على الشاشة. شغّله واسمع، ويمكنك قراءة الوصف المكتوب أسفله.</p>
+<video controls preload="metadata" playsinline poster="videos/lesson1.png" aria-label="فيديو تعليمي بصوت: لنبحث عن الكائنات الحية" aria-describedby="vdesc"><source src="videos/lesson1.mp4" type="video/mp4">متصفحك لا يشغل الفيديو. اقرأ الوصف أسفله.</source></video>
+<div class="block" id="vdesc"><div class="readable"><h3>وصف الفيديو ونصه</h3><ol><li>تظهر صورة عصفور، ومكتوب تحتها: العصفور حيوان. وهو كائن حي يتغذى ويتنفس وينمو.</li><li>تظهر صورة شجرة، ومكتوب تحتها: الشجرة نبات، لها جذع خشبي وفروع وأوراق.</li><li>تظهر صورة صخرة، ومكتوب تحتها: الصخرة شيء غير حي، لا تتغذى ولا تتنفس ولا تنمو.</li><li>تظهر صورة شجرة وصخور وحشائش، ومكتوب تحتها: نجد الكائنات الحية قرب الحشائش والأشجار، وأسفل الأحجار، وفي ظلال الصخور.</li><li>تظهر صورة خريطة مفاهيم الكائنات الحية، ومكتوب تحتها: الكائنات الحية في درسنا: حيوانات ونباتات.</li></ol></div><button type="button" class="read" data-read aria-label="اسمع وصف الفيديو">🔊 اسمع وصف الفيديو</button></div>
+</section>
+<section class="part" id="activities" aria-labelledby="activities-h">
+<h2 id="activities-h" tabindex="-1">الأنشطة التفاعلية</h2>
+<div class="acts" id="acts-container" data-lesson="1"></div></section>
+<section class="part" id="quiz" aria-labelledby="quiz-h">
+<h2 id="quiz-h" tabindex="-1">التقويم والنتيجة</h2>
+<p>أجب عن كل سؤال ثم اضغط تأكيد الإجابة. نسبة النجاح 80% على الأقل.</p><div id="exam"><fieldset class="q" data-answer="1" data-ok="" data-no="">
+<legend>1. أي مما يلي يمثل كائناً حياً؟</legend>
+<label class="opt"><input type="radio" name="q16" value="0"> <span>أ) الصخرة</span></label>
+<label class="opt"><input type="radio" name="q16" value="1"> <span>ب) العصفور</span></label>
+<label class="opt"><input type="radio" name="q16" value="2"> <span>ج) الهواء</span></label>
+<div class="row"><button type="button" data-q="read">🔊 اقرأ السؤال</button><button type="button" data-q="opts">🔊 اقرأ الاختيارات</button><button type="button" class="primary" data-q="check">تأكيد الإجابة</button></div>
+<p class="chosen"></p>
+<p class="feedback"></p>
+</fieldset>
+<fieldset class="q" data-answer="0" data-ok="" data-no="">
+<legend>2. إلى أي مجموعة ينتمي النبات؟</legend>
+<label class="opt"><input type="radio" name="q17" value="0"> <span>أ) الكائنات الحية</span></label>
+<label class="opt"><input type="radio" name="q17" value="1"> <span>ب) الأشياء غير الحية</span></label>
+<label class="opt"><input type="radio" name="q17" value="2"> <span>ج) الصخور</span></label>
+<div class="row"><button type="button" data-q="read">🔊 اقرأ السؤال</button><button type="button" data-q="opts">🔊 اقرأ الاختيارات</button><button type="button" class="primary" data-q="check">تأكيد الإجابة</button></div>
+<p class="chosen"></p>
+<p class="feedback"></p>
+</fieldset>
+<fieldset class="q" data-answer="0" data-ok="" data-no="">
+<legend>3. أين يمكن أن توجد بعض الكائنات الحية؟</legend>
+<label class="opt"><input type="radio" name="q18" value="0"> <span>أ) أسفل الأحجار</span></label>
+<label class="opt"><input type="radio" name="q18" value="1"> <span>ب) داخل الأشياء غير الحية فقط</span></label>
+<label class="opt"><input type="radio" name="q18" value="2"> <span>ج) في الأماكن الخالية من الغذاء والماء فقط</span></label>
+<div class="row"><button type="button" data-q="read">🔊 اقرأ السؤال</button><button type="button" data-q="opts">🔊 اقرأ الاختيارات</button><button type="button" class="primary" data-q="check">تأكيد الإجابة</button></div>
+<p class="chosen"></p>
+<p class="feedback"></p>
+</fieldset>
+<fieldset class="q" data-answer="1" data-ok="" data-no="">
+<legend>4. ما الذي يميز الكائنات الحية؟</legend>
+<label class="opt"><input type="radio" name="q19" value="0"> <span>أ) أنها لا تنمو</span></label>
+<label class="opt"><input type="radio" name="q19" value="1"> <span>ب) أنها تتغذى وتتنفس وتنمو</span></label>
+<label class="opt"><input type="radio" name="q19" value="2"> <span>ج) أنها تشبه الصخور</span></label>
+<div class="row"><button type="button" data-q="read">🔊 اقرأ السؤال</button><button type="button" data-q="opts">🔊 اقرأ الاختيارات</button><button type="button" class="primary" data-q="check">تأكيد الإجابة</button></div>
+<p class="chosen"></p>
+<p class="feedback"></p>
+</fieldset>
+</div><p id="result" class="result">لم تظهر النتيجة بعد.</p><div class="row"><button type="button" id="result-read">🔊 اقرأ النتيجة</button><button type="button" id="retry">↻ أعد المحاولة</button></div>
+</section>
+<nav class="row" aria-label="التنقل بين الدروس"><a class="btn" href="index.html">⌂ الرئيسية</a><a class="btn" id="next-lesson" href="lesson2.html">الدرس التالي ←</a></nav>
+</main>
+
+<footer>
+  <p>العلوم، الصف الرابع الابتدائي، الفصل الدراسي الأول — نسخة الويب الناطقة.</p>
+</footer>
+<noscript><p class="notice">الصوت والأنشطة تحتاج إلى تشغيل JavaScript في المتصفح.</p></noscript>
+<script src="voice.js" defer></script>
+<script src="assist.js" defer></script>
+<script src="acts.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>

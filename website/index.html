@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light" data-family="base">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>الدليل البصري الرقمي الناطق — أكتشف الطبيعة بحواسي</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">تجاوز إلى المحتوى الرئيسي</a>
+<div id="voice-banner" hidden></div>
+<header class="site">
+  <p class="brand">الدليل البصري الرقمي الناطق <span>أكتشف الطبيعة بحواسي — العلوم، الصف الرابع الابتدائي</span></p>
+  <nav aria-label="التنقل بين صفحات الموقع"><ul><li><a href="index.html" aria-current="page">الرئيسية</a></li><li><a href="lesson1.html">الدرس الأول</a></li><li><a href="lesson2.html">الدرس الثاني</a></li><li><a href="lesson3.html">الدرس الثالث</a></li><li><a href="lesson4.html">الدرس الرابع</a></li><li><a href="lesson5.html">الدرس الخامس</a></li><li><a href="guide.html">دليل المعلم</a></li></ul></nav>
+</header>
+<section class="hero">
+  <h1>أكتشف الطبيعة بحواسي</h1>
+  <p>كتاب علوم ناطق للصف الرابع الابتدائي. يقرأ لك، ويسمعك، ويشرح كل صورة وفيديو بالكلام. تنقّل بالكيبورد أو بالصوت من غير ما تحتاج تشوف الشاشة.</p>
+  <div class="row">
+    <a class="btn" href="lesson1.html">▶ ابدأ من الدرس الأول</a>
+    <a class="btn ghost" href="guide.html">دليل المعلم</a>
+  </div>
+</section>
+<div class="toolbar" role="group" aria-label="أدوات الصوت والمساعد">
+  <button type="button" id="t-play">▶ تشغيل</button>
+  <button type="button" id="t-pause">⏸ إيقاف مؤقت</button>
+  <button type="button" id="t-resume">⏯ استكمال</button>
+  <button type="button" id="t-stop">⏹ إيقاف</button>
+  <button type="button" id="t-mic" aria-pressed="false">🎤 المساعد الصوتي</button>
+  <button type="button" id="t-set" aria-expanded="false" aria-controls="settings">⚙ إعدادات الوصول</button>
+</div>
+<section id="settings" aria-labelledby="set-h" hidden>
+  <h2 id="set-h">إعدادات الوصول</h2>
+  <div class="row">
+    <button type="button" id="font-down">أ− تصغير الخط</button>
+    <button type="button" id="font-up">أ+ تكبير الخط</button>
+    <output id="font-val">100%</output>
+  </div>
+  <div class="row">
+    <label for="theme">الألوان</label>
+    <select id="theme">
+      <option value="light">فاتح</option>
+      <option value="dark">داكن</option>
+      <option value="hc">تباين عالٍ</option>
+      <option value="cream">كريمي مريح</option>
+      <option value="blue">أزرق داكن</option>
+    </select>
+  </div>
+  <div class="row">
+    <label for="family">شكل الخط</label>
+    <select id="family">
+      <option value="base">افتراضي واضح</option>
+      <option value="naskh">نسخ</option>
+      <option value="kufi">كوفي</option>
+    </select>
+  </div>
+  <div class="row">
+    <label for="voice">الصوت العربي</label>
+    <select id="voice"></select>
+    <button type="button" id="test-voice">جرّب الصوت</button>
+  </div>
+  <div class="row">
+    <label for="rate">سرعة القراءة</label>
+    <input id="rate" type="range" min="0.5" max="2" step="0.1" value="1">
+    <output id="rate-val">1.0×</output>
+  </div>
+  <div class="row">
+    <label><input type="checkbox" id="autospeak" checked> اقرأ القسم الحالي تلقائياً عند بدء المساعد</label>
+  </div>
+  <div class="row"><button type="button" id="reset-settings">استعادة الإعدادات الافتراضية</button></div>
+  <details>
+    <summary>اختصارات لوحة المفاتيح والأوامر الصوتية</summary>
+    <p>الكيبورد: المسافة تشغيل أو إيقاف، السهم الشمال للقسم التالي، السهم اليمين للقسم السابق، حرف ر للتكرار، حرف س للإيقاف، حرف ه للمساعدة، حرف م للرئيسية.</p>
+    <p>الصوت: ابدأ، شغل، اقرأ، التالي، السابق، كمّل، أعد، وقف، مساعدة، القائمة، افتح الدرس الأول، الامتحان، أسرع، أبطأ. والمساعد يفهم صيغاً كثيرة، ولا يشترط كلمة بعينها.</p>
+    <p>المساعد يحتاج متصفحاً يدعم التعرف على الكلام (Chrome أو Edge)، ويحتاج إذن الميكروفون. وكل الأوامر متاحة بالكيبورد لو الميكروفون غير متاح.</p>
+  </details>
+</section>
+<p id="voice-status"></p>
+<p id="live" class="sr-only" role="status" aria-live="polite"></p>
+<p id="alert" class="sr-only" role="alert" aria-live="assertive"></p>
+<main id="main" tabindex="-1">
+  <h2 id="list-h">الدروس</h2>
+  <div class="cards">
+    <a class="card" href="lesson1.html"><span class="num">1</span><h3>الدرس الأول: لنبحث عن الكائنات الحية (1-1)</h3><p>الكائنات الحية والأشياء غير الحية، وأين نجدها.</p><span class="go">افتح الدرس ←</span></a>
+    <a class="card" href="lesson2.html"><span class="num">2</span><h3>الدرس الثاني: كيف نلاحظ؟ (2-1)</h3><p>الملاحظة بالحواس وبالعدسة المكبرة، وتسجيل ما نراه.</p><span class="go">افتح الدرس ←</span></a>
+    <a class="card" href="lesson3.html"><span class="num">3</span><h3>الدرس الثالث: ألوان وأشكال الكائنات الحية (3-1)</h3><p>أشكال الكائنات وأجزاء أجسامها وعدد أرجلها.</p><span class="go">افتح الدرس ←</span></a>
+    <a class="card" href="lesson4.html"><span class="num">4</span><h3>الدرس الرابع: أماكن مختلفة، كائنات حية مختلفة (4-1)</h3><p>ضفاف النيل والصحراء، وكيف تعيش الكائنات في كل بيئة.</p><span class="go">افتح الدرس ←</span></a>
+    <a class="card" href="lesson5.html"><span class="num">5</span><h3>الدرس الخامس: الكائنات الحية الصحراوية (5-1)</h3><p>تكيّف الحيوانات الصحراوية مع الحرارة وقلة الماء.</p><span class="go">افتح الدرس ←</span></a>
+    <a class="card" href="guide.html"><span class="num">؟</span><h3>دليل المعلم والمشروع</h3><p>خطة الحصة، والوسائل، وطرق التقييم.</p><span class="go">افتح الدليل ←</span></a>
+  </div>
+  <section class="part">
+    <h2>كيف تستخدمه من غير ما تبص؟</h2>
+    <article class="block"><div class="readable">
+      <p>افتح الصفحة، وستسمع ترحيباً من المساعد الصوتي. قل «ابدأ» ليقرأ لك الصفحة، أو «التالي» للانتقال، أو «مساعدة» لسماع كل الأوامر. ولو الميكروفون غير متاح، كل شيء يعمل بالكيبورد: المسافة للتشغيل، والأسهم للتنقل، وحرف ه للمساعدة.</p>
+    </div><button type="button" class="read" data-read aria-label="اقرأ تعليمات الاستخدام">🔊 اقرأ هذه الفقرة</button></article>
+  </section>
+</main>
+<footer><p>العلوم، الصف الرابع الابتدائي، الفصل الدراسي الأول — نسخة الويب الناطقة.</p></footer>
+<noscript><p class="notice">الصوت والأنشطة تحتاج إلى تشغيل JavaScript في المتصفح.</p></noscript>
+<script src="voice.js" defer></script>
+<script src="assist.js" defer></script>
+<script src="acts.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>

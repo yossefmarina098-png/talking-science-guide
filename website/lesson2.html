@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light" data-family="base">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>الدرس الثاني: كيف نلاحظ؟ (2-1)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">تجاوز إلى المحتوى الرئيسي</a>
+<div id="voice-banner" hidden></div>
+<header class="site">
+  <p class="brand">الدليل البصري الرقمي الناطق <span>أكتشف الطبيعة بحواسي — العلوم، الصف الرابع الابتدائي</span></p>
+  <nav aria-label="التنقل بين صفحات الموقع"><ul><li><a href="index.html">الرئيسية</a></li><li><a href="lesson1.html">الدرس الأول</a></li><li><a href="lesson2.html" aria-current="page">الدرس الثاني</a></li><li><a href="lesson3.html">الدرس الثالث</a></li><li><a href="lesson4.html">الدرس الرابع</a></li><li><a href="lesson5.html">الدرس الخامس</a></li><li><a href="guide.html">دليل المعلم</a></li></ul></nav>
+</header>
+<div class="toolbar" role="group" aria-label="أدوات الصوت والمساعد">
+  <button type="button" id="t-play">▶ تشغيل</button>
+  <button type="button" id="t-pause">⏸ إيقاف مؤقت</button>
+  <button type="button" id="t-resume">⏯ استكمال</button>
+  <button type="button" id="t-stop">⏹ إيقاف</button>
+  <button type="button" id="t-mic" aria-pressed="false">🎤 المساعد الصوتي</button>
+  <button type="button" id="t-set" aria-expanded="false" aria-controls="settings">⚙ إعدادات الوصول</button>
+</div>
+<section id="settings" aria-labelledby="set-h" hidden>
+  <h2 id="set-h">إعدادات الوصول</h2>
+  <div class="row">
+    <button type="button" id="font-down">أ− تصغير الخط</button>
+    <button type="button" id="font-up">أ+ تكبير الخط</button>
+    <output id="font-val">100%</output>
+  </div>
+  <div class="row">
+    <label for="theme">الألوان</label>
+    <select id="theme">
+      <option value="light">فاتح</option>
+      <option value="dark">داكن</option>
+      <option value="hc">تباين عالٍ</option>
+      <option value="cream">كريمي مريح</option>
+      <option value="blue">أزرق داكن</option>
+    </select>
+  </div>
+  <div class="row">
+    <label for="family">شكل الخط</label>
+    <select id="family">
+      <option value="base">افتراضي واضح</option>
+      <option value="naskh">نسخ</option>
+      <option value="kufi">كوفي</option>
+    </select>
+  </div>
+  <div class="row">
+    <label for="voice">الصوت العربي</label>
+    <select id="voice"></select>
+    <button type="button" id="test-voice">جرّب الصوت</button>
+  </div>
+  <div class="row">
+    <label for="rate">سرعة القراءة</label>
+    <input id="rate" type="range" min="0.5" max="2" step="0.1" value="1">
+    <output id="rate-val">1.0×</output>
+  </div>
+  <div class="row">
+    <label><input type="checkbox" id="autospeak" checked> اقرأ القسم الحالي تلقائياً عند بدء المساعد</label>
+  </div>
+  <div class="row"><button type="button" id="reset-settings">استعادة الإعدادات الافتراضية</button></div>
+  <details>
+    <summary>اختصارات لوحة المفاتيح والأوامر الصوتية</summary>
+    <p>الكيبورد: المسافة تشغيل أو إيقاف، السهم الشمال للقسم التالي، السهم اليمين للقسم السابق، حرف ر للتكرار، حرف س للإيقاف، حرف ه للمساعدة، حرف م للرئيسية.</p>
+    <p>الصوت: ابدأ، شغل، اقرأ، التالي، السابق، كمّل، أعد، وقف، مساعدة، القائمة، افتح الدرس الأول، الامتحان، أسرع، أبطأ. والمساعد يفهم صيغاً كثيرة، ولا يشترط كلمة بعينها.</p>
+    <p>المساعد يحتاج متصفحاً يدعم التعرف على الكلام (Chrome أو Edge)، ويحتاج إذن الميكروفون. وكل الأوامر متاحة بالكيبورد لو الميكروفون غير متاح.</p>
+  </details>
+</section>
+<p id="voice-status"></p>
+<p id="live" class="sr-only" role="status" aria-live="polite"></p>
+<p id="alert" class="sr-only" role="alert" aria-live="assertive"></p>
+<script>window.LESSON=2;</script>
+<main id="main" tabindex="-1">
+<h1>الدرس الثاني: كيف نلاحظ؟ (2-1)</h1>
+<p>مرجع كتاب الوزارة: الصفحات 8–11</p>
+<div class="row"><button type="button" class="primary" id="read-all">🔊 اقرأ الدرس كاملاً</button><button type="button" data-read-title>🔊 اقرأ عنوان الدرس</button></div>
+<nav class="sections" aria-label="أقسام الدرس"><ul><li><a href="#goal">الهدف التعليمي</a></li><li><a href="#intro">المقدمة</a></li><li><a href="#explain">الشرح العلمي</a></li><li><a href="#examples">الأمثلة</a></li><li><a href="#images">الصور والأوصاف</a></li><li><a href="#video">الفيديو التعليمي</a></li><li><li><a href="#activities">الأنشطة التفاعلية</a></li><li><a href="#quiz">التقويم والنتيجة</a></li></ul></nav>
+<section class="part" id="goal" aria-labelledby="goal-h">
+<h2 id="goal-h" tabindex="-1">الهدف التعليمي</h2>
+<article class="block">
+<div class="readable"><p>أن يحدد الطالب قواعد الملاحظة العلمية، وأن يرتب خطوات إعداد بطاقة تسجيل الملاحظات، وأن يصف كائناً حياً باستخدام خصائصه ومكان وجوده، محققاً 80% على الأقل في الأنشطة والتقويم.</p></div>
+<button type="button" class="read" data-read aria-label="اقرأ هذه الفقرة">🔊 اقرأ هذه الفقرة</button>
+</article>
+
+</section>
+<section class="part" id="intro" aria-labelledby="intro-h">
+<h2 id="intro-h" tabindex="-1">المقدمة</h2>
+<article class="block">
+<div class="readable"><p>هل يمكننا معرفة الأشياء الموجودة حولنا دون الاعتماد على النظر فقط؟ يمكننا استخدام حواسنا المختلفة، مثل اللمس والسمع والشم، بالإضافة إلى أدوات تساعدنا على الملاحظة.</p></div>
+<button type="button" class="read" data-read aria-label="اقرأ هذه الفقرة">🔊 اقرأ هذه الفقرة</button>
+</article>
+
+</section>
+<section class="part" id="explain" aria-labelledby="explain-h">
+<h2 id="explain-h" tabindex="-1">الشرح العلمي</h2>
+<article class="block">
+<div class="readable"><h3>مفهوم الملاحظة</h3><p>الملاحظة هي عملية جمع المعلومات عن الأشياء والكائنات الحية باستخدام الحواس والأدوات المناسبة.</p></div>
+<button type="button" class="read" data-read aria-label="اقرأ هذه الفقرة: مفهوم الملاحظة">🔊 اقرأ هذه الفقرة</button>
+</article>
+<article class="block">
+<div class="readable"><h3>قواعد الملاحظة</h3><p>عند ملاحظة الكائنات الحية، نهتم بخصائصها، مثل الشكل واللون والحجم. ويمكن استخدام العدسة المكبرة لمشاهدة التفاصيل الصغيرة.</p></div>
+<button type="button" class="read" data-read aria-label="اقرأ هذه الفقرة: قواعد الملاحظة">🔊 اقرأ هذه الفقرة</button>
+</article>
+<article class="block">
+<div class="readable"><h3>استخدام العدسة المكبرة</h3><p>عند ملاحظة جسم يمكن تحريكه، نمسك العدسة بالقرب من العين ثم نحرك الجسم للأمام والخلف حتى نحصل على صورة واضحة. أما إذا كان الجسم ثابتاً، فنحرك الوجه والعدسة للأمام والخلف حتى تصبح الصورة واضحة.</p></div>
+<button type="button" class="read" data-read aria-label="اقرأ هذه الفقرة: استخدام العدسة المكبرة">🔊 اقرأ هذه الفقرة</button>
+</article>
+<article class="block">
+<div class="readable"><h3>السلامة أثناء الملاحظة</h3><p>لا ننظر مباشرة إلى الشمس باستخدام العدسة المكبرة. ويجب ارتداء القفازات لحماية اليدين من التلوث عند التعامل مع بعض الأشياء.</p></div>
+<button type="button" class="read" data-read aria-label="اقرأ هذه الفقرة: السلامة أثناء الملاحظة">🔊 اقرأ هذه الفقرة</button>
+</article>
+<article class="block">
+<div class="readable"><h3>بطاقة تسجيل الملاحظات</h3><p>نبدأ بكتابة عنوان الموضوع، ثم التاريخ والاسم. بعد ذلك نسجل ما وجدناه باستخدام رسم توضيحي وجمل وصفية. وفي النهاية نكتب ما تعلمناه أو ما أثار فضولنا.</p></div>
+<button type="button" class="read" data-read aria-label="اقرأ هذه الفقرة: بطاقة تسجيل الملاحظات">🔊 اقرأ هذه الفقرة</button>
+</article>
+<article class="block">
+<div class="readable"><h3>وصف الملاحظات</h3><p>تتضمن الجمل الوصفية معلومات عن المكان والحجم والشكل واللون. ويجب أن تكون الرسوم بخطوط واضحة دون تظليل.</p></div>
+<button type="button" class="read" data-read aria-label="اقرأ هذه الفقرة: وصف الملاحظات">🔊 اقرأ هذه الفقرة</button>
+</article>
+<article class="block">
+<div class="readable"><h3>بديل للمكفوفين</h3><p>بما أن العدسة المكبرة تعتمد على الرؤية، فإن الكتاب يقدم بديلاً تعليمياً للوصول إلى تفاصيل الكائن الحي. عند تقديم عينة نباتية، تستمع إلى وصف أجزائها، ثم تتعرف على شكلها من خلال نموذج لمسي.</p></div>
+<button type="button" class="read" data-read aria-label="اقرأ هذه الفقرة: بديل للمكفوفين">🔊 اقرأ هذه الفقرة</button>
+</article>
+
+</section>
+<section class="part" id="examples" aria-labelledby="examples-h">
+<h2 id="examples-h" tabindex="-1">الأمثلة</h2>
+<article class="block">
+<div class="readable"><h3>مثال 1</h3><p>أمامك ورقة نبات. تتكون من سطح ورقي، ويتوسطها خط رئيسي تتفرع منه خطوط أصغر تسمى عروق الورقة.</p></div>
+<button type="button" class="read" data-read aria-label="اقرأ هذه الفقرة: مثال 1">🔊 اقرأ هذه الفقرة</button>
+</article>
+<article class="block">
+<div class="readable"><h3>مثال 2</h3><p>الحشرة لها جسم مقسم إلى أجزاء، وستة أرجل، ويمكنك التعرف على هذه الأجزاء من خلال نموذج لمسي آمن.</p></div>
+<button type="button" class="read" data-read aria-label="اقرأ هذه الفقرة: مثال 2">🔊 اقرأ هذه الفقرة</button>
+</article>
+
+</section>
+<section class="part" id="images" aria-labelledby="images-h">
+<h2 id="images-h" tabindex="-1">الصور والأوصاف</h2>
+<div class="gallery"><figure>
+<div class="zoombox" tabindex="0" role="group" aria-label="صورة العدسة المكبرة، يمكن تكبيرها"><img src="images/magnifier.svg" alt="عدسة مكبرة تظهر من خلالها حشرة. في الرسم دائرة زجاجية كبيرة زرقاء فاتحة لها إطار أسود، ولها مقبض بني يمتد إلى أسفل اليمين. داخل الدائرة حشرة صغيرة حمراء لها ست أرجل." width="400" height="300"></div>
+<figcaption class="readable"><h3>العدسة المكبرة</h3><p>عدسة مكبرة تظهر من خلالها حشرة.</p><p>في الرسم دائرة زجاجية كبيرة زرقاء فاتحة لها إطار أسود، ولها مقبض بني يمتد إلى أسفل اليمين. داخل الدائرة حشرة صغيرة حمراء لها ست أرجل.</p></figcaption>
+<div class="row"><button type="button" class="read" data-read aria-label="اسمع وصف الصورة: العدسة المكبرة">🔊 اسمع وصف الصورة</button><button type="button" data-zoom="1" aria-label="تكبير صورة العدسة المكبرة">🔍+ تكبير</button><button type="button" data-zoom="-1" aria-label="تصغير صورة العدسة المكبرة">🔍− تصغير</button></div>
+</figure><figure>
+<div class="zoombox" tabindex="0" role="group" aria-label="صورة حشرة، يمكن تكبيرها"><img src="images/insect.svg" alt="حشرة لها جسم مقسم إلى أجزاء، وستة أرجل. في الرسم حشرة نراها من أعلى. رأسها في الأعلى وعليه عينان وقرنا استشعار يمتدان إلى اليمين واليسار. تحت الرأس الجزء الأوسط، ثم الجزء الخلفي الأكبر في الأسفل، وكلها بدرجات اللون الأحمر. تخرج ثلاث أرجل من كل جانب من الجزء الأوسط." width="400" height="300"></div>
+<figcaption class="readable"><h3>حشرة</h3><p>حشرة لها جسم مقسم إلى أجزاء، وستة أرجل.</p><p>في الرسم حشرة نراها من أعلى. رأسها في الأعلى وعليه عينان وقرنا استشعار يمتدان إلى اليمين واليسار. تحت الرأس الجزء الأوسط، ثم الجزء الخلفي الأكبر في الأسفل، وكلها بدرجات اللون الأحمر. تخرج ثلاث أرجل من كل جانب من الجزء الأوسط.</p></figcaption>
+<div class="row"><button type="button" class="read" data-read aria-label="اسمع وصف الصورة: حشرة">🔊 اسمع وصف الصورة</button><button type="button" data-zoom="1" aria-label="تكبير صورة حشرة">🔍+ تكبير</button><button type="button" data-zoom="-1" aria-label="تصغير صورة حشرة">🔍− تصغير</button></div>
+</figure><figure>
+<div class="zoombox" tabindex="0" role="group" aria-label="صورة ورقة نبات، يمكن تكبيرها"><img src="images/leaf.svg" alt="ورقة نبات: سطح ورقي يتوسطه خط رئيسي تتفرع منه خطوط أصغر تسمى عروق الورقة. في الرسم ورقة خضراء ممتدة أفقياً ومدببة الطرفين. يمر في وسطها خط فاتح عريض من طرف إلى طرف، وتخرج منه خطوط أرفع إلى أعلى وإلى أسفل." width="400" height="300"></div>
+<figcaption class="readable"><h3>ورقة نبات</h3><p>ورقة نبات: سطح ورقي يتوسطه خط رئيسي تتفرع منه خطوط أصغر تسمى عروق الورقة.</p><p>في الرسم ورقة خضراء ممتدة أفقياً ومدببة الطرفين. يمر في وسطها خط فاتح عريض من طرف إلى طرف، وتخرج منه خطوط أرفع إلى أعلى وإلى أسفل.</p></figcaption>
+<div class="row"><button type="button" class="read" data-read aria-label="اسمع وصف الصورة: ورقة نبات">🔊 اسمع وصف الصورة</button><button type="button" data-zoom="1" aria-label="تكبير صورة ورقة نبات">🔍+ تكبير</button><button type="button" data-zoom="-1" aria-label="تصغير صورة ورقة نبات">🔍− تصغير</button></div>
+</figure><figure>
+<div class="zoombox" tabindex="0" role="group" aria-label="صورة بطاقة تسجيل الملاحظات، يمكن تكبيرها"><img src="images/record-card.svg" alt="بطاقة تسجيل ملاحظات مرتبة من أعلى إلى أسفل. بطاقة بيضاء مستطيلة. في أعلاها: عنوان الموضوع، تحته: التاريخ والاسم، ثم رسم توضيحي لورقة نبات داخل إطار، ثم: جمل وصفية، وفي أسفلها: ما تعلمته أو أثار فضولي." width="400" height="300"></div>
+<figcaption class="readable"><h3>بطاقة تسجيل الملاحظات</h3><p>بطاقة تسجيل ملاحظات مرتبة من أعلى إلى أسفل.</p><p>بطاقة بيضاء مستطيلة. في أعلاها: عنوان الموضوع، تحته: التاريخ والاسم، ثم رسم توضيحي لورقة نبات داخل إطار، ثم: جمل وصفية، وفي أسفلها: ما تعلمته أو أثار فضولي.</p></figcaption>
+<div class="row"><button type="button" class="read" data-read aria-label="اسمع وصف الصورة: بطاقة تسجيل الملاحظات">🔊 اسمع وصف الصورة</button><button type="button" data-zoom="1" aria-label="تكبير صورة بطاقة تسجيل الملاحظات">🔍+ تكبير</button><button type="button" data-zoom="-1" aria-label="تصغير صورة بطاقة تسجيل الملاحظات">🔍− تصغير</button></div>
+</figure></div>
+</section>
+<section class="part" id="video" aria-labelledby="video-h">
+<h2 id="video-h" tabindex="-1">الفيديو التعليمي</h2>
+<p>فيديو قصير فيه شرح صوتي لكل ما يظهر على الشاشة. شغّله واسمع، ويمكنك قراءة الوصف المكتوب أسفله.</p>
+<video controls preload="metadata" playsinline poster="videos/lesson2.png" aria-label="فيديو تعليمي بصوت: كيف نلاحظ؟" aria-describedby="vdesc"><source src="videos/lesson2.mp4" type="video/mp4">متصفحك لا يشغل الفيديو. اقرأ الوصف أسفله.</source></video>
+<div class="block" id="vdesc"><div class="readable"><h3>وصف الفيديو ونصه</h3><ol><li>تظهر صورة العدسة المكبرة، ومكتوب تحتها: العدسة المكبرة تساعد على مشاهدة التفاصيل الصغيرة.</li><li>تظهر صورة العدسة المكبرة، ومكتوب تحتها: لا ننظر مباشرة إلى الشمس باستخدام العدسة المكبرة.</li><li>تظهر صورة ورقة نبات، ومكتوب تحتها: ورقة النبات يتوسطها خط رئيسي تتفرع منه عروق أصغر.</li><li>تظهر صورة حشرة، ومكتوب تحتها: الحشرة جسمها مقسم إلى أجزاء، ولها ست أرجل.</li><li>تظهر صورة بطاقة تسجيل الملاحظات، ومكتوب تحتها: بطاقة التسجيل: العنوان، ثم التاريخ والاسم، ثم الرسم والوصف، ثم ما تعلمناه.</li></ol></div><button type="button" class="read" data-read aria-label="اسمع وصف الفيديو">🔊 اسمع وصف الفيديو</button></div>
+</section>
+<section class="part" id="activities" aria-labelledby="activities-h">
+<h2 id="activities-h" tabindex="-1">الأنشطة التفاعلية</h2>
+<div class="acts" id="acts-container" data-lesson="2"></div></section>
+<section class="part" id="quiz" aria-labelledby="quiz-h">
+<h2 id="quiz-h" tabindex="-1">التقويم والنتيجة</h2>
+<p>أجب عن كل سؤال ثم اضغط تأكيد الإجابة. نسبة النجاح 80% على الأقل.</p><div id="exam"><fieldset class="q" data-answer="0" data-ok="" data-no="">
+<legend>1. ما الخصائص التي نلاحظها عند دراسة الكائن الحي؟</legend>
+<label class="opt"><input type="radio" name="q8" value="0"> <span>أ) الشكل واللون والحجم</span></label>
+<label class="opt"><input type="radio" name="q8" value="1"> <span>ب) الصوت فقط</span></label>
+<label class="opt"><input type="radio" name="q8" value="2"> <span>ج) مكان الشراء</span></label>
+<div class="row"><button type="button" data-q="read">🔊 اقرأ السؤال</button><button type="button" data-q="opts">🔊 اقرأ الاختيارات</button><button type="button" class="primary" data-q="check">تأكيد الإجابة</button></div>
+<p class="chosen"></p>
+<p class="feedback"></p>
+</fieldset>
+<fieldset class="q" data-answer="0" data-ok="" data-no="">
+<legend>2. ماذا نفعل عند ملاحظة جسم يمكن تحريكه باستخدام العدسة المكبرة؟</legend>
+<label class="opt"><input type="radio" name="q9" value="0"> <span>أ) نحرك الجسم للأمام والخلف</span></label>
+<label class="opt"><input type="radio" name="q9" value="1"> <span>ب) ننظر إلى الشمس</span></label>
+<label class="opt"><input type="radio" name="q9" value="2"> <span>ج) نغلق العدسة</span></label>
+<div class="row"><button type="button" data-q="read">🔊 اقرأ السؤال</button><button type="button" data-q="opts">🔊 اقرأ الاختيارات</button><button type="button" class="primary" data-q="check">تأكيد الإجابة</button></div>
+<p class="chosen"></p>
+<p class="feedback"></p>
+</fieldset>
+<fieldset class="q" data-answer="0" data-ok="" data-no="">
+<legend>3. ما أول خطوة في إعداد بطاقة تسجيل الملاحظات؟</legend>
+<label class="opt"><input type="radio" name="q10" value="0"> <span>أ) كتابة عنوان الموضوع</span></label>
+<label class="opt"><input type="radio" name="q10" value="1"> <span>ب) كتابة النتيجة النهائية</span></label>
+<label class="opt"><input type="radio" name="q10" value="2"> <span>ج) رسم صورة ملونة</span></label>
+<div class="row"><button type="button" data-q="read">🔊 اقرأ السؤال</button><button type="button" data-q="opts">🔊 اقرأ الاختيارات</button><button type="button" class="primary" data-q="check">تأكيد الإجابة</button></div>
+<p class="chosen"></p>
+<p class="feedback"></p>
+</fieldset>
+<fieldset class="q" data-answer="0" data-ok="" data-no="">
+<legend>4. ما المعلومات التي تتضمنها الجمل الوصفية؟</legend>
+<label class="opt"><input type="radio" name="q11" value="0"> <span>أ) المكان والحجم والشكل واللون</span></label>
+<label class="opt"><input type="radio" name="q11" value="1"> <span>ب) اسم المدرسة فقط</span></label>
+<label class="opt"><input type="radio" name="q11" value="2"> <span>ج) تاريخ الميلاد</span></label>
+<div class="row"><button type="button" data-q="read">🔊 اقرأ السؤال</button><button type="button" data-q="opts">🔊 اقرأ الاختيارات</button><button type="button" class="primary" data-q="check">تأكيد الإجابة</button></div>
+<p class="chosen"></p>
+<p class="feedback"></p>
+</fieldset>
+</div><p id="result" class="result">لم تظهر النتيجة بعد.</p><div class="row"><button type="button" id="result-read">🔊 اقرأ النتيجة</button><button type="button" id="retry">↻ أعد المحاولة</button></div>
+</section>
+<nav class="row" aria-label="التنقل بين الدروس"><a class="btn" id="prev-lesson" href="lesson1.html">→ الدرس السابق</a><a class="btn" href="index.html">⌂ الرئيسية</a><a class="btn" id="next-lesson" href="lesson3.html">الدرس التالي ←</a></nav>
+</main>
+
+<footer>
+  <p>العلوم، الصف الرابع الابتدائي، الفصل الدراسي الأول — نسخة الويب الناطقة.</p>
+</footer>
+<noscript><p class="notice">الصوت والأنشطة تحتاج إلى تشغيل JavaScript في المتصفح.</p></noscript>
+<script src="voice.js" defer></script>
+<script src="assist.js" defer></script>
+<script src="acts.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
